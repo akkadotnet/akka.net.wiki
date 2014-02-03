@@ -1,22 +1,29 @@
 How to write your first actor:
 ```csharp
+//Create a message type that your actor will respond to
 public class Greet
 {
     public string Who { get; set; }
 }
 
+//Create the actor class
 public class GreetingActor : UntypedActor
 {
     protected override void OnReceive(object message)
-    {
+    {        
         Pattern.Match(message)
+            //this can be done with "if (message is Greet)" if you prefer
             .With<Greet>(m => Console.WriteLine("Hello {0}", m.Who));
     }
 }
 ```
 Usage:
 ```csharp
+//create a new actor system (a container for your actors)
 var system = ActorSystem.Create("MySystem");
+//create your actor and get a reference to it.
+//this will be an "ActorRef", which is not a reference to the actual actor instance
+//but rather a client or proxy to it
 var greeter = system.ActorOf<GreetingActor>("greeter");
+//send a message to the actor
 greeter.Tell(new Greet { Who = "Roger" });
-
