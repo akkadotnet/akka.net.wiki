@@ -15,3 +15,14 @@ The configuration library and parser does however support reading and using the 
             }
         }
     }
+
+Using the config:
+```csharp
+var config = ConfigurationFactory.ParseString(@"
+akka.remote.server {
+            host : 127.0.0.1
+            port : 8080
+        }");
+
+var system = ActorSystem.Create("Mysystem",config);
+```
