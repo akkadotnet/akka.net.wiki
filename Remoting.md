@@ -1,6 +1,5 @@
 Remoting lets you communicate with actors across systems and over networks.
 
-##Remoting
 Server:
 ```csharp
 var config = ConfigurationFactory.ParseString(@"
