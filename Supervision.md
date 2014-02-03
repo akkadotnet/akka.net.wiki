@@ -1,3 +1,7 @@
+This feature is ported from Akka, currently only OneForOneStrategy is implemented in Pigeon.
+Read more on Supervision and monitoring: http://doc.akka.io/docs/akka/snapshot/general/supervision.html
+
+Usage in Pigeon:
 ```csharp
 public class MyActor : UntypedActor
 {
