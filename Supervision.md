@@ -18,12 +18,9 @@ public class MyActor : UntypedActor
             duration: TimeSpan.FromSeconds(30), 
             decider: x =>
             {
-                if (x is ArithmeticException)
-                    return Directive.Resume;
-                if (x is NotSupportedException)
-                    return Directive.Stop;
-
-                return Directive.Restart;
+                if (x is ArithmeticException) return Directive.Resume;
+                else if (x is NotSupportedException) return Directive.Stop;
+                else return Directive.Restart;
             });
     }
     
