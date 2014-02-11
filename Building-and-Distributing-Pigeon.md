@@ -2,12 +2,12 @@ We don't yet have an official [NuGet](http://www.nuget.org/) package for Pigeon 
 
 However, you can build one locally using the Rake build system included in this repository.
 
-# Building Pigeon
+## Building Pigeon
 Pigeon uses [Albacore (Rake)](http://albacorebuild.net/) for builds. The commands are simple, but you will need to install Ruby on your system in order to execute any Rake commands.
 
 We recommend using the [Rails Installer for Windows](http://railsinstaller.org/).
 
-## Running Build Tasks
+### Running Build Tasks
 To run a basic build a Pigeon, open a command prompt to the root directory of your Pigeon repository and type the following command:
 
 ````
