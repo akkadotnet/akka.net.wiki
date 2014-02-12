@@ -1,7 +1,7 @@
 Remoting lets you communicate with actors across systems and over networks.
 
 Server:
-```csharp
+```
 var config = ConfigurationFactory.ParseString(@"
 # we use real Akka Hocon notation configs
 akka { 
