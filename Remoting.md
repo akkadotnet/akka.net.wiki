@@ -1,13 +1,13 @@
 Remoting lets you communicate with actors across systems and over networks.
 
 Server:
-```
+```csharp
 var config = ConfigurationFactory.ParseString(@"
 # we use real Akka Hocon notation configs
 akka { 
     actor {
         #FQCN in .NET contains assembly name, thus we need to use quotes becuase of the comma
-        provider = "Pigeon.Remote.RemoteActorRefProvider, Pigeon.Remote"
+        provider = ""Pigeon.Remote.RemoteActorRefProvider, Pigeon.Remote""
     }
     remote {
         #this is the host and port the ActorSystem will listen to for connections
@@ -19,7 +19,7 @@ akka {
 }
 ");
 
-using (var system = ActorSystem.Create("MyServer",config,new RemoteExtension())) 
+using (var system = ActorSystem.Create("MyServer",config)) 
 {
     Console.ReadLine();
 }
