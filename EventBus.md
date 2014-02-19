@@ -7,6 +7,4 @@ var system = ActorSystem.Create("MySystem");
 var subscriber = system.ActorOf<SomeActor>();
 //send system events to subscriber
 system.EventStream.Subscribe(subscriber);
-//send system events to action delegate
-system.EventStream.Subscribe(e => Console.WriteLine("Event: {0}",e));
 ```
