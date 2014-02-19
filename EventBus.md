@@ -5,6 +5,8 @@ Pigeon currently only support a subset of the EventBus functionality of Akka's E
 ```csharp
 var system = ActorSystem.Create("MySystem");
 var subscriber = system.ActorOf<SomeActor>();
-//send system events to subscriber
-system.EventStream.Subscribe(subscriber);
+//Subscribe to messages of type string
+system.EventStream.Subscribe(subscriber,typeof(string));
+//send a message
+system.EventStream.Publish("hello"); //this will be forwarded to subscriber
 ```
