@@ -1,0 +1,7 @@
+For more info see real Akka's documentation: http://doc.akka.io/docs/akka/2.0/scala/logging.html
+
+Akka .NET comes with three built in loggers.
+* StandardOutLogger
+* BusLogging
+* Slf4NetLogger
+
