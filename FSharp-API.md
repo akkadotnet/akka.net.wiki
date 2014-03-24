@@ -1,5 +1,5 @@
 Pigeon comes with an extended F# API.
-This extension les you send and ask messages using the <! tell and <? ask operators.
+This extension lets you send and ask messages using the <! tell and <? ask operators.
 
 ```fsharp
 type SomeActorMessages =
