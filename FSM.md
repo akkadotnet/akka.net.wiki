@@ -1,5 +1,7 @@
 Fite State Machine
 
+For more info see real Akka FSM documentation: http://doc.akka.io/docs/akka/snapshot/scala/fsm.html
+
 ```csharp
 public class MyFSM : FSM<int, object>
 {
