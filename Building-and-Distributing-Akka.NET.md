@@ -27,9 +27,46 @@ Once in the directory, run the build.cmd with the target All:
      build all
 ````
 
+The ```all``` targets runs the following targets in order:
+* Build
+* Test
+* Nuget
+
+### Version management
+
+The build uses the last version number specified in the [RELEASE_NOTES.md](https://github.com/akkadotnet/akka.net/blob/dev/RELEASE_NOTES.md) file.
+
+The release notes are also used in nuget packages.
+
+### Running tests
+
+To run unit tests from the command line, run the following command:
+
+````
+    build test
+````
+
+### Creating Nuget distributions
+
+To create nuget packages locally, run the following command:
+
+````
+    build nuget
+````
+
+To create and publish packages to nuget.org, specify the nuget key:
+````
+    build nuget nugetkey=<key>
+````
+
+or to run also unit tests before publishing:
+````
+   build all nugetkey=<key>
+````
+
 ## Building using Rake/Albacore
 
-Pigeon can also use [Albacore (Rake)](http://albacorebuild.net/) for builds. The commands are simple, but you will need to install Ruby on your system in order to execute any Rake commands.
+Akka.Net can also use [Albacore (Rake)](http://albacorebuild.net/) for builds. The commands are simple, but you will need to install Ruby on your system in order to execute any Rake commands.
 
 We recommend using the [Rails Installer for Windows](http://railsinstaller.org/).
 
@@ -37,15 +74,15 @@ We recommend using the [Rails Installer for Windows](http://railsinstaller.org/)
 To run a basic build a Pigeon, open a command prompt to the root directory of your Pigeon repository and type the following command:
 
 ````
-C:\Pigeon> rake
+C:\akka.net> rake
 ````
 
 This will automatically invoke a simple MSBuild of your local copy of Pigeon.
 
 ### Version Management
-Pigeon's Rake file includes the ability to increment the version number for new releases.
+Akka.NET's Rake file includes the ability to increment the version number for new releases.
 
-Pigeon follows the standard .NET version number convention: `{Major Version}.{Minor Version}.{Revision}.{Build}`.
+Akka.NET follows the standard .NET version number convention: `{Major Version}.{Minor Version}.{Revision}.{Build}`.
 
 You can modify the build number using the following commands:
 
@@ -61,6 +98,6 @@ To create a NuGet distribution, you can run the following command:
 C:\> rake nuget
 ````
 
-This will create a new instance of all Pigeon NuGet packages in the `/build/` folder, using Release configuration settings.
+This will create a new instance of all Akka.NET NuGet packages in the `/build/` folder, using Release configuration settings.
 
 If you need to create a Debug configuration NuGet package, then you can use the `nuget_debug` command instead.
