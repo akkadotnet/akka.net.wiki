@@ -1,9 +1,35 @@
-We don't yet have an official [NuGet](http://www.nuget.org/) package for Pigeon given how new the project is.
+Akka.Net has an official beta [NuGet package](http://www.nuget.org/packages/Akka).
 
-However, you can build one locally using the Rake build system included in this repository.
+To install Akka.net, run the following command in the Package Manager Console:
+````
+   PM> Install-Package Akka -Pre
+````
 
-## Building Pigeon
-Pigeon uses [Albacore (Rake)](http://albacorebuild.net/) for builds. The commands are simple, but you will need to install Ruby on your system in order to execute any Rake commands.
+You can also build it locally from the source code.
+
+## Building Akka.NET with Fake
+
+The build as been ported to [Fake](http://fsharp.github.io/FAKE/) to make it even easier to compile.
+
+Clone the source code from GitHub (currently only on the dev branch):
+
+````
+    git clone https://github.com/akkadotnet/akka.net.git -b dev
+````
+
+## Running build task
+
+There is no need to install anything specific before running the build.
+
+Once in the directory, run the build.cmd with the target All:
+
+````
+     build all
+````
+
+## Building using Rake/Albacore
+
+Pigeon can also use [Albacore (Rake)](http://albacorebuild.net/) for builds. The commands are simple, but you will need to install Ruby on your system in order to execute any Rake commands.
 
 We recommend using the [Rails Installer for Windows](http://railsinstaller.org/).
 
