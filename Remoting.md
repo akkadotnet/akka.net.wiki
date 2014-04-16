@@ -10,7 +10,7 @@ akka {
 
     remote {
         #this is the new upcoming remoting support, which enables multiple transports
-        tcp-transport {
+        helios.tcp {
             port = 8080
             hostname = localhost
         }
