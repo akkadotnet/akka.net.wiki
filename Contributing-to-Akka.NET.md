@@ -15,4 +15,4 @@ Here are some guidelines to keep in mind when you're considering making some cha
 * If you aren't sure how something works or want to solicit input from other AkkaDotNet developers before making a change, you can [create an issue](https://github.com/akkadotnet/akka.net/issues/new) with the `discussion` tag or reach out to [AkkaDotNet on Twitter](https://twitter.com/AkkaDotNet).
 
 #### Building Akka.NET
-For instructions on how to build Akka.NET, please see [Building Akka .NET](https://github.com/akkadotnet/akka.net/wiki/Building-and-Distributing-Pigeon).
+For instructions on how to build Akka.NET, please see [Building Akka .NET](https://github.com/akkadotnet/akka.net/wiki/Building-and-Distributing-Akka.NET).
