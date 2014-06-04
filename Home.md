@@ -1,3 +1,3 @@
 Welcome to the Pigeon wiki!
 
-test test
+Use the menu on the right to navigate to different pages.
