@@ -1,4 +1,4 @@
-Pigeon uses the same HOCON notation configuration files as real Akka does.
+Akka.NET uses the same HOCON notation configuration files as real Akka does.
 However, we currently only utilize a few of the configuration values.
 The configuration library and parser does however support reading and using the full configuration, we just have to catch up with configurable Akka features.
 
