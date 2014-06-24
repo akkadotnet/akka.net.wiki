@@ -5,3 +5,10 @@ Akka .NET comes with three built in loggers.
 * BusLogging
 * Slf4NetLogger
 
+## Configuring Custom Loggers
+
+To configure a custom logger inside your Akka.Config, you need to use a fully qualified .NET class name like this:
+
+    akka {
+    	loggers = [""NameSpace.ClassName,AssemblyName""]
+    }
