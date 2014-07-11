@@ -8,7 +8,8 @@ public class MyActor : UntypedActor
 
     // if any child, e.g. the logger above. throws an exception
     // apply the rules below
-    // e.g. Restart the child, if 10 exceptions occur in 30 seconds or less, then stop the actor
+    // e.g. Restart the child, if 10 exceptions occur in 30 seconds or 
+    // less, then stop the actor
     protected override SupervisorStrategy SupervisorStrategy()
     {
         return new OneForOneStrategy( //or AllForOneStrategy
