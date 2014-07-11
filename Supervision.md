@@ -19,6 +19,10 @@ Akka implements a specific form called “parental supervision”. Actors can on
 >ordered relative to ordinary messages. In general, the user cannot influence the order of normal messages and <br/>
 >failure notifications. For details and example see the Discussion: Message Ordering section.<br/>
 
+##The Top-Level Supervisors
+
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/Supervision/TopLevelSupervisors.png" >
+
 An actor system will during its creation start at least three actors, shown in the image above. For more information about the consequences for actor paths see Top-Level Scopes for Actor Paths.
 
 ### `/user`: The Guardian Actor
@@ -68,7 +72,7 @@ The AllForOneStrategy is applicable in cases where the ensemble of children has 
 
 Normally stopping a child (i.e. not in response to a failure) will not automatically terminate the other children in an all-for-one strategy; this can easily be done by watching their lifecycle: if the Terminated message is not handled by the supervisor, it will throw a DeathPactException which (depending on its supervisor) will restart it, and the default preRestart action will terminate all children. Of course this can be handled explicitly as well.
 
-Please note that creating one-off actors from an all-for-one supervisor entails that failures escalated by the temporary actor will affect all the permanent ones. If this is not desired, install an intermediate supervisor; this can very easily be done by declaring a router of size 1 for the worker, see Routing or Routing.
+Please note that creating one-off actors from an all-for-one supervisor entails that failures escalated by the temporary actor will affect all the permanent ones. If this is not desired, install an intermediate supervisor; this can very easily be done by declaring a router of size 1 for the worker, see [[Routing]].
 
 Usage in Akka.NET:
 ```csharp
