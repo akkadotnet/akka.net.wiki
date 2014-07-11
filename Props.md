@@ -1,0 +1,3 @@
+
+Actors needs props in order to act.
+In Akka.NET, props describe how the actor should be created and configured.
