@@ -28,7 +28,7 @@ Different routing strategies can be used, according to your application's needs.
 > In general, any message sent to a router will be sent onwards to its routees, but there is one exception.<br/>
 > The special `Broadcast` Messages will send to all of a router's routees
 
-##Router types
+##Routing strategies
 
 ###Broadcast
 The broadcast router will as the name implies, broadcast any message to all of its routees.
