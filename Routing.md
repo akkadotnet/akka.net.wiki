@@ -21,17 +21,30 @@ for (int i = 0; i < 20; i++)
 ##Router types
 
 ###Broadcast
+The broadcast router will as the name implies, broadcast any message to all of its routees.
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/BroadcastRouter.png" height="300px">
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/BroadcastRouter.png" height="200px">
 
 ###RoundRobin
+A Router that uses round-robin to select a connection. For concurrent calls, round robin is just a best effort. 
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/RoundRobinRouter.png" height="300px">
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/RoundRobinRouter.png" height="200px">
 
 ###ConsistentHash
+A Router that uses consistent hashing to select a connection based on the sent message.
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHashRouter.png" height="300px">
+There is 3 ways to define what data to use for the consistent hash key.
+
+1. You can define hashMapping / withHashMapper of the router to map incoming messages to their consistent hash key. This makes the decision transparent for the sender.
+2. The messages may implement akka.routing.ConsistentHashingRouter.ConsistentHashable. The key is part of the message and it's convenient to define it together with the message definition.
+3. The messages can be be wrapped in a akka.routing.ConsistentHashingRouter.ConsistentHashableEnvelope to define what data to use for the consistent hash key. The sender knows the key to use.
+
+These ways to define the consistent hash key can be use together and at the same time for one router. The hashMapping is tried first.
+
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHashRouter.png" height="200px">
 
 ###ScatterGatherFirstCompleted
+Simple router that broadcasts the message to all routees, and replies with the first response. 
+You have to defin the 'within: Duration' parameter (f.e: within = 10 seconds). 
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ScatterGatherFirstCompletedRouter.png" height="300px">
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ScatterGatherFirstCompletedRouter.png" height="200px">
