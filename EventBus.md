@@ -1,4 +1,4 @@
-See Akka documentation http://doc.akka.io/docs/akka/snapshot/java/event-bus.html
+* Read more on http://doc.akka.io/docs/akka/snapshot/java/event-bus.html
 
 ```csharp
 var system = ActorSystem.Create("MySystem");
