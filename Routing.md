@@ -37,13 +37,23 @@ A Router that uses consistent hashing to select a connection based on the sent m
 
 There is 3 ways to define what data to use for the consistent hash key.
 
-1. You can define hashMapping / WithHashMapper of the router to map incoming messages to their consistent hash key. This makes the decision transparent for the sender.
+1. You can define hashMapping / `WithHashMapper` of the router to map incoming messages to their consistent hash key. This makes the decision transparent for the sender.
 2. The messages may implement `Akka.Routing.ConsistentHashingRouter.ConsistentHashable`. The key is part of the message and it's convenient to define it together with the message definition.
 3. The messages can be be wrapped in a `Akka.Routing.ConsistentHashingRouter.ConsistentHashableEnvelope` to define what data to use for the consistent hash key. The sender knows the key to use.
 
 These ways to define the consistent hash key can be use together and at the same time for one router. The hashMapping is tried first.
 
 <img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHashRouter.png" height="200px">
+
+ConsistentHash can be very useful when dealing with "Commands" in the sense of CQRS or Domain Driven Design.
+For example, let's assume we have the following incoming "Customer Commands":
+
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHash1.png" width="500px">
+
+In this case we might want to group all messages based on **"Customer ID"** (ID in the diagram).
+By using a `ConsistentHash` router that hash incoming messages based on **"Customer ID"** we can now process multiple commands in parallel for different Customers, while still processing messages for each specific Customer in ordered sequence, and thus preventing us from getting race conditions with ourselves when applying each command on each customer entity.
+
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHash2.png" width="800px">
 
 ###ScatterGatherFirstCompleted
 Simple router that broadcasts the message to all routees, and replies with the first response. 
