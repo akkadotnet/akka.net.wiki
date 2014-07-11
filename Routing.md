@@ -47,12 +47,12 @@ These ways to define the consistent hash key can be use together and at the same
 
 ####Usecase
 `ConsistentHash` can be very useful when dealing with **"Commands"** in the sense of **CQRS** or **Domain Driven Design**.
-For example, let's assume we have the following incoming "Customer Commands":
+For example, let's assume we have the following incoming sequence of **"Customer Commands"**:
 
 <img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHash1.png" width="400px">
 
 In this case we might want to group all messages based on **"Customer ID"** (ID in the diagram).
-By using a `ConsistentHash` router that hash incoming messages based on **"Customer ID"** we can now process multiple commands in parallel for different Customers, while still processing messages for each specific Customer in ordered sequence, and thus preventing us from getting race conditions with ourselves when applying each command on each customer entity.
+By using a `ConsistentHash` router we can now process multiple commands in parallel for different Customers, while still processing messages for each specific Customer in ordered sequence, and thus preventing us from getting race conditions with ourselves when applying each command on each customer entity.
 
 <img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHash2.png" width="800px">
 
