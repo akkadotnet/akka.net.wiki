@@ -1,6 +1,6 @@
 * Read more on Akka's Supervision and monitoring: http://doc.akka.io/docs/akka/snapshot/general/supervision.html
 
-Usage in Pigeon:
+Usage in Akka.NET:
 ```csharp
 public class MyActor : UntypedActor
 {
