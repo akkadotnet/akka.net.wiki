@@ -17,3 +17,21 @@ for (int i = 0; i < 20; i++)
    router.Tell(i);
 }
 ```
+
+##Router types
+
+###Broadcast
+
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/BroadcastRouter.png" height="300px">
+
+###RoundRobin
+
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/RoundRobinRouter.png" height="300px">
+
+###ConsistentHash
+
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHashRouter.png" height="300px">
+
+###ScatterGatherFirstCompleted
+
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ScatterGatherFirstCompletedRouter.png" height="300px">
