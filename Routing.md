@@ -35,9 +35,9 @@ A Router that uses consistent hashing to select a connection based on the sent m
 
 There is 3 ways to define what data to use for the consistent hash key.
 
-1. You can define hashMapping / withHashMapper of the router to map incoming messages to their consistent hash key. This makes the decision transparent for the sender.
-2. The messages may implement akka.routing.ConsistentHashingRouter.ConsistentHashable. The key is part of the message and it's convenient to define it together with the message definition.
-3. The messages can be be wrapped in a akka.routing.ConsistentHashingRouter.ConsistentHashableEnvelope to define what data to use for the consistent hash key. The sender knows the key to use.
+1. You can define hashMapping / WithHashMapper of the router to map incoming messages to their consistent hash key. This makes the decision transparent for the sender.
+2. The messages may implement `Akka.Routing.ConsistentHashingRouter.ConsistentHashable`. The key is part of the message and it's convenient to define it together with the message definition.
+3. The messages can be be wrapped in a `Akka.Routing.ConsistentHashingRouter.ConsistentHashableEnvelope` to define what data to use for the consistent hash key. The sender knows the key to use.
 
 These ways to define the consistent hash key can be use together and at the same time for one router. The hashMapping is tried first.
 
