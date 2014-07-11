@@ -62,6 +62,21 @@ You have to defin the 'within: Duration' parameter (f.e: within = 10 seconds).
 
 <img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ScatterGatherFirstCompletedRouter.png" height="200px">
 
+###Random
+A Router that randomly selects one of the target connections to send a message to.
+
+[No image yet]
+
+###SmallestMailbox
+A Router that tries to send to the non-suspended routee with fewest messages in mailbox. The selection is done in this order:
+
+* Pick any idle routee (not processing message) with empty mailbox
+* Pick any routee with empty mailbox
+* Pick routee with fewest pending messages in mailbox
+* Pick any remote routee, remote actors are consider lowest priority, since their mailbox size is unknown
+
+[No image yet]
+
 ##Pools vs. Groups
 ###Pools
 Router "Pools" are routers that create their own worker actors, that is; you provide a `nrOfInstances` to the router and the router will handle routee creation by itself.
