@@ -74,7 +74,8 @@ Normally stopping a child (i.e. not in response to a failure) will not automatic
 
 Please note that creating one-off actors from an all-for-one supervisor entails that failures escalated by the temporary actor will affect all the permanent ones. If this is not desired, install an intermediate supervisor; this can very easily be done by declaring a router of size 1 for the worker, see [[Routing]].
 
-Usage in Akka.NET:
+####Example supervisor strategy
+
 ```csharp
 public class MyActor : UntypedActor
 {
@@ -106,5 +107,3 @@ public class MyActor : UntypedActor
     ...
 }
 ```
-
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/Supervision/ErrorKernel.png" >
