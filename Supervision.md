@@ -33,4 +33,4 @@ public class MyActor : UntypedActor
 }
 ```
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/Supervision/ErrorKernel.png" width="400px">
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/Supervision/ErrorKernel.png" >
