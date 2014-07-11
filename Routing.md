@@ -46,7 +46,7 @@ These ways to define the consistent hash key can be use together and at the same
 <img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHashRouter.png" height="200px">
 
 ####Usecase
-ConsistentHash can be very useful when dealing with "Commands" in the sense of CQRS or Domain Driven Design.
+`ConsistentHash` can be very useful when dealing with **"Commands"** in the sense of **CQRS** or **Domain Driven Design**.
 For example, let's assume we have the following incoming "Customer Commands":
 
 <img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHash1.png" width="400px">
