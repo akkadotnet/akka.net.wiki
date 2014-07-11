@@ -50,7 +50,8 @@ You have to defin the 'within: Duration' parameter (f.e: within = 10 seconds).
 <img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ScatterGatherFirstCompletedRouter.png" height="200px">
 
 ##Pools vs. Groups
-
-Router "Groups" are routers that route messages to existing actors, that is; you provide the "routees" to the router.
-
+###Pools
 Router "Pools" are routers that create their own worker actors, that is; you provide a `nrOfInstances` to the router and the router will handle routee creation by itself.
+
+###Groups
+Sometimes, rather than having the router actor create its routees, it is desirable to create routees separately and provide them to the router for its use. You can do this by passing an paths of the routees to the router's configuration. Messages will be sent with ActorSelection to these paths.
