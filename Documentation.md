@@ -24,7 +24,7 @@
 * [[Actors]]
 * Typed Actors
 * Fault Tolerance
-* Dispatchers
+* [[Dispatchers]]
 * Mailboxes
 * [[Routing]]
 * [Building Finite State Machine Actors](FSM)
