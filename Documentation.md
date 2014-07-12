@@ -7,10 +7,10 @@
 * Examples of use-cases for Akka
 
 ### General
-* [[Terminology]], Concepts
+* [Terminology, Concepts](Terminology)
 * Actor Systems
 * What is an Actor?
-* [[Supervision]] and Monitoring
+* [Supervision and Monitoring](Supervision)
 * [Actor References, Paths and Addresses](Addressing)
 * Location Transparency
 * Akka and the Java Memory Model
