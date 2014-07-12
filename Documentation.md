@@ -24,21 +24,18 @@
 * Dispatchers
 * Mailboxes
 * [[Routing]]
-* Building Finite State Machine Actors
-* Persistence
+* [Building Finite State Machine Actors](FSM)
+* Persistence (Not ported to Akka.NET yet)
 * Testing Actor Systems
-* [[FSM]]
 
 ### Networking
-* Cluster Specification
-* Cluster Usage
+* Cluster Specification (Not ported to Akka.NET yet)
+* Cluster Usage (Not ported to Akka.NET yet)
 * [[Remoting]]
 * Serialization
-* I/O
+* I/O (Not ported to Akka.NET yet)
 * Using TCP
 * Using UDP
-* ZeroMQ
-* Camel
 
 ### Utilities
 * [[EventBus]]
@@ -52,15 +49,11 @@
 * Template Pattern
 
 ### Experimental Modules
-* Persistence
+* Persistence (Not ported to Akka.NET yet)
 * Multi Node Testing
-* Actors (Java with Lambda Support)
-* FSM (Java with Lambda Support)
 
 ### Information for Akka Developers
 * [[Building and Distributing Akka.NET]]
-* Multi JVM Testing
-* I/O Layer Design
 * Developer Guidelines
 * Documentation Guidelines
 * Team
