@@ -34,7 +34,6 @@ akka {
     }
 
     remote {
-        #this is the new upcoming remoting support, which enables multiple transports
         helios.tcp {
             port = 8080
             hostname = localhost
@@ -56,6 +55,12 @@ var config = ConfigurationFactory.ParseString(@"
 akka {
     actor {
         provider = ""Akka.Remote.RemoteActorRefProvider, Akka.Remote""
+    }
+    remote {
+        helios.tcp {
+            port = 8090
+            hostname = localhost
+        }
     }
 } 
 ");
