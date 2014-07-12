@@ -1,3 +1,6 @@
+>**Note:**<br/>
+>This is a community driven port and is not affiliated with Typesafe who makes the original Java/Scala version.
+
 ### Introduction
 * [[What is Akka?]]
 * [[Why Akka?]]
