@@ -18,7 +18,7 @@
 * Location Transparency
 * Akka and the Java Memory Model
 * Message Delivery Reliability
-* Configuration
+* [[Configuration]]
 
 ### Actors
 * [[Actors]]
