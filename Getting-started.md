@@ -1,4 +1,4 @@
-How to write your first actor:
+####How to write your first actor:
 ```csharp
 //Create a message type that your actor will respond to
 public class Greet
@@ -18,7 +18,7 @@ public class GreetingActor : UntypedActor
     }
 }
 ```
-Usage:
+####Usage:
 ```csharp
 //create a new actor system (a container for your actors)
 var system = ActorSystem.Create("MySystem");
