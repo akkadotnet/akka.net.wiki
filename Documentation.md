@@ -11,7 +11,7 @@
 
 ### General
 * [Terminology, Concepts](Terminology)
-* Actor Systems
+* [[Actor Systems]]
 * What is an Actor?
 * [Supervision and Monitoring](Supervision)
 * [Actor References, Paths and Addresses](Addressing)
