@@ -11,7 +11,7 @@
 * Actor Systems
 * What is an Actor?
 * [[Supervision]] and Monitoring
-* [Actor References, Paths and Addresses][Addressing]
+* [Actor References, Paths and Addresses](Addressing)
 * Location Transparency
 * Akka and the Java Memory Model
 * Message Delivery Reliability
