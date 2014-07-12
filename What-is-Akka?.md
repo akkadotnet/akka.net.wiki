@@ -12,15 +12,15 @@ Please note that all code samples compile, so if you want direct access to the s
 ###Actors
 Actors give you:
 
-Simple and high-level abstractions for concurrency and parallelism.
-Asynchronous, non-blocking and highly performant event-driven programming model.
-Very lightweight event-driven processes (several million actors per GB of heap memory).
-See the chapter for Scala or Java.
+* Simple and high-level abstractions for concurrency and parallelism.
+* Asynchronous, non-blocking and highly performant event-driven programming model.
+* Very lightweight event-driven processes (several million actors per GB of heap memory).
+See the chapter for C# or F#.
 
 ###Fault Tolerance
-Supervisor hierarchies with "let-it-crash" semantics.
-Supervisor hierarchies can span over multiple JVMs to provide truly fault-tolerant systems.
-Excellent for writing highly fault-tolerant systems that self-heal and never stop.
+* Supervisor hierarchies with "let-it-crash" semantics.
+* Supervisor hierarchies can span over multiple JVMs to provide truly fault-tolerant systems.
+* Excellent for writing highly fault-tolerant systems that self-heal and never stop.
 See Fault Tolerance (Scala) and Fault Tolerance (Java).
 
 ###Location Transparency
