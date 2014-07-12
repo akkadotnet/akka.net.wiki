@@ -25,7 +25,7 @@ In addition to being able to run different parts of an actor system on different
 
 ##Using Remoting
 
-Server:
+####Server:
 ```csharp
 var config = ConfigurationFactory.ParseString(@"
 akka {
@@ -50,7 +50,7 @@ using (ActorSystem system = ActorSystem.Create("MyServer", config))
 }
 
 ```
-Client:
+####Client:
 ```csharp
 var config = ConfigurationFactory.ParseString(@"
 akka {
