@@ -10,34 +10,29 @@
 * [[Terminology]], Concepts
 * Actor Systems
 * What is an Actor?
-* Supervision and Monitoring
-* Actor References, Paths and Addresses
+* [[Supervision]] and Monitoring
+* [Actor References, Paths and Addresses][Addressing]
 * Location Transparency
 * Akka and the Java Memory Model
 * Message Delivery Reliability
 * Configuration
 
 ### Actors
-* Actors
+* [[Actors]]
 * Typed Actors
 * Fault Tolerance
 * Dispatchers
 * Mailboxes
-* Routing
+* [[Routing]]
 * Building Finite State Machine Actors
 * Persistence
 * Testing Actor Systems
-
-## Actors (Java with Lambda Support)
-* Actors (Java with Lambda Support)
-* Fault Tolerance (Java with Lambda Support)
-* FSM (Java with Lambda Support)
-* Persistence (Java with Lambda Support)
+* [[FSM]]
 
 ### Networking
 * Cluster Specification
 * Cluster Usage
-* Remoting
+* [[Remoting]]
 * Serialization
 * I/O
 * Using TCP
@@ -46,13 +41,10 @@
 * Camel
 
 ### Utilities
-* Event Bus
-* Logging
-* Scheduler
-* Duration
+* [[EventBus]]
+* [[Logging]]
+* [[Scheduler]]
 * Circuit Breaker
-* Akka Extensions
-* Microkernel
 
 ### HowTo: Common Patterns
 * Scheduling Periodic Messages
