@@ -5,6 +5,7 @@
 * The Obligatory Hello World
 * Use-case and Deployment Scenarios
 * Examples of use-cases for Akka
+
 ### General
 * Terminology, Concepts
 * Actor Systems
@@ -15,6 +16,7 @@
 * Akka and the Java Memory Model
 * Message Delivery Reliability
 * Configuration
+
 ### Actors
 * Actors
 * Typed Actors
@@ -25,6 +27,7 @@
 * Building Finite State Machine Actors
 * Persistence
 * Testing Actor Systems
+
 ## Actors (Java with Lambda Support)
 * Actors (Java with Lambda Support)
 * Fault Tolerance (Java with Lambda Support)
@@ -41,6 +44,7 @@
 * Using UDP
 * ZeroMQ
 * Camel
+
 ### Utilities
 * Event Bus
 * Logging
@@ -49,15 +53,18 @@
 * Circuit Breaker
 * Akka Extensions
 * Microkernel
+
 ### HowTo: Common Patterns
 * Scheduling Periodic Messages
 * Single-Use Actor Trees with High-Level Error Reporting
 * Template Pattern
+
 ### Experimental Modules
 * Persistence
 * Multi Node Testing
 * Actors (Java with Lambda Support)
 * FSM (Java with Lambda Support)
+
 ### Information for Akka Developers
 * Building Akka
 * Multi JVM Testing
@@ -65,12 +72,14 @@
 * Developer Guidelines
 * Documentation Guidelines
 * Team
+
 ### Project Information
 * Migration Guides
 * Issue Tracking
 * Licenses
 * Sponsors
 * Project
+
 ### Additional Information
 * Frequently Asked Questions
 * Books
