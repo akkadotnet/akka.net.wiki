@@ -4,7 +4,7 @@ We believe that writing correct concurrent, fault-tolerant and scalable applicat
 
 Akka is Open Source and available under the Apache 2 License.
 
-Download from http://akka.io/downloads.
+Download from https://github.com/akkadotnet/akka.net.
 
 Please note that all code samples compile, so if you want direct access to the sources, have a look over at the Akka Docs subproject on github: for Java and Scala.
 
