@@ -1,17 +1,18 @@
-An Akka MessageDispatcher is what makes Akka Actors "tick", it is the engine of the machine so to speak. All MessageDispatcher implementations are also an ExecutionContext, which means that they can be used to execute arbitrary code, for instance Futures.
+An Akka `MessageDispatcher` is what makes Akka Actors "tick", it is the engine of the machine so to speak. All `MessageDispatcher` implementations are also an `ExecutionContext`, which means that they can be used to execute arbitrary code, for instance `Futures`.
 
-Default dispatcher
-Every ActorSystem will have a default dispatcher that will be used in case nothing else is configured for an Actor. The default dispatcher can be configured, and is by default a Dispatcher with the specified default-executor. If an ActorSystem is created with an ExecutionContext passed in, this ExecutionContext will be used as the default executor for all dispatchers in this ActorSystem. If no ExecutionContext is given, it will fallback to the executor specified in akka.actor.default-dispatcher.default-executor.fallback. By default this is a "fork-join-executor", which gives excellent performance in most cases.
+##Default dispatcher
+Every `ActorSystem` will have a default dispatcher that will be used in case nothing else is configured for an Actor. The default dispatcher can be configured, and is by default a `Dispatcher` with the specified `default-executor`. If an `ActorSystem` is created with an `ExecutionContext` passed in, this `ExecutionContext` will be used as the default executor for all dispatchers in this `ActorSystem`. If no `ExecutionContext` is given, it will fallback to the executor specified in `akka.actor.default-dispatcher.default-executor.fallback`. By default this is a `"fork-join-executor"`, which gives excellent performance in most cases.
 
-Looking up a Dispatcher
+##Looking up a Dispatcher
 Dispatchers implement the ExecutionContext interface and can thus be used to run Future invocations etc.
-
+```csharp
 // this is scala.concurrent.ExecutionContext
 // for use with Futures, Scheduler, etc.
-final ExecutionContext ex = system.dispatchers().lookup("my-dispatcher");
-Setting the dispatcher for an Actor
+ExecutionContext ex = system.Dispatchers.Lookup("my-dispatcher");
+```
+##Setting the dispatcher for an Actor
 So in case you want to give your Actor a different dispatcher than the default, you need to do two things, of which the first is is to configure the dispatcher:
-
+```json
 my-dispatcher {
   # Dispatcher is the name of the event-based dispatcher
   type = Dispatcher
@@ -31,8 +32,9 @@ my-dispatcher {
   # Set to 1 for as fair as possible.
   throughput = 100
 }
-And here's another example that uses the "thread-pool-executor":
-
+```
+And here's another example that uses the `"thread-pool-executor"`:
+```json
 my-thread-pool-dispatcher {
   # Dispatcher is the name of the event-based dispatcher
   type = Dispatcher
@@ -52,64 +54,72 @@ my-thread-pool-dispatcher {
   # Set to 1 for as fair as possible.
   throughput = 100
 }
-For more options, see the default-dispatcher section of the Configuration.
+```
+For more options, see the `default-dispatcher` section of the Configuration.
 
 Then you create the actor as usual and define the dispatcher in the deployment configuration.
-
+```chsarp
 ActorRef myActor =
-  system.actorOf(Props.create(MyUntypedActor.class),
+  system.ActorOf(Props.Create(typeof(MyUntypedActor)),
     "myactor");
+```
+
+```json
 akka.actor.deployment {
   /myactor {
     dispatcher = my-dispatcher
   }
 }
+```
 An alternative to the deployment configuration is to define the dispatcher in code. If you define the dispatcher in the deployment configuration then this value will be used instead of programmatically provided parameter.
-
+```csharp
 ActorRef myActor =
-  system.actorOf(Props.create(MyUntypedActor.class).withDispatcher("my-dispatcher"),
+  system.ActorOf(Props.Create(typeof(MyUntypedActor)).WithDispatcher("my-dispatcher"),
     "myactor3");
-Note
-The dispatcher you specify in withDispatcher and the dispatcher property in the deployment configuration is in fact a path into your configuration. So in this example it's a top-level section, but you could for instance put it as a sub-section, where you'd use periods to denote sub-sections, like this: "foo.bar.my-dispatcher"
+```
 
-Types of dispatchers
+>**Note**<br/>
+>The dispatcher you specify in withDispatcher and the dispatcher property in the deployment configuration is in fact a path into your configuration. So in this example it's a top-level section, but you could for instance put it as a sub-section, where you'd use periods to denote sub-sections, like this: "foo.bar.my-dispatcher"
+
+##Types of dispatchers
 There are 4 different types of message dispatchers:
 
-Dispatcher
+* Dispatcher
 
-This is an event-based dispatcher that binds a set of Actors to a thread pool. It is the default dispatcher used if one is not specified.
+  * This is an event-based dispatcher that binds a set of Actors to a thread pool. It is the default dispatcher used if one is not specified.
 
-Sharability: Unlimited
+  * Sharability: Unlimited
 
-Mailboxes: Any, creates one per Actor
+  * Mailboxes: Any, creates one per Actor
 
-Use cases: Default dispatcher, Bulkheading
+  * Use cases: Default dispatcher, Bulkheading
 
-Driven by: java.util.concurrent.ExecutorService
+  * Driven by: java.util.concurrent.ExecutorService
 specify using "executor" using "fork-join-executor", "thread-pool-executor" or the FQCN of an akka.dispatcher.ExecutorServiceConfigurator
 
-PinnedDispatcher
+* PinnedDispatcher
 
-This dispatcher dedicates a unique thread for each actor using it; i.e. each actor will have its own thread pool with only one thread in the pool.
+  * This dispatcher dedicates a unique thread for each actor using it; i.e. each actor will have its own thread pool with only one thread in the pool.
 
-Sharability: None
+  * Sharability: None
 
-Mailboxes: Any, creates one per Actor
+  * Mailboxes: Any, creates one per Actor
 
-Use cases: Bulkheading
+  * Use cases: Bulkheading
 
-Driven by: Any akka.dispatch.ThreadPoolExecutorConfigurator
+  * Driven by: Any akka.dispatch.ThreadPoolExecutorConfigurator
 by default a "thread-pool-executor"
 
-CallingThreadDispatcher
+* CallingThreadDispatcher
 
-This dispatcher runs invocations on the current thread only. This dispatcher does not create any new threads, but it can be used from different threads concurrently for the same actor. See CallingThreadDispatcher for details and restrictions.
-Sharability: Unlimited
-Mailboxes: Any, creates one per Actor per Thread (on demand)
-Use cases: Testing
-Driven by: The calling thread (duh)
-More dispatcher configuration examples
-Configuring a PinnedDispatcher:
+  * This dispatcher runs invocations on the current thread only. This dispatcher does not create any new threads, but it can be used from different threads concurrently for the same actor. See CallingThreadDispatcher for details and restrictions.
+  * Sharability: Unlimited
+  * Mailboxes: Any, creates one per Actor per Thread (on demand)
+  * Use cases: Testing
+  * Driven by: The calling thread (duh)
+
+###More dispatcher configuration examples
+Configuring a `PinnedDispatcher`:
 ```json
 my-pinned-dispatcher {
   executor = "thread-pool-executor"
