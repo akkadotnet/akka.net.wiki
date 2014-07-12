@@ -12,7 +12,7 @@
 ### General
 * [Terminology, Concepts](Terminology)
 * [[Actor Systems]]
-* What is an Actor?
+* [What is an Actor?](Actors)
 * [Supervision and Monitoring](Supervision)
 * [Actor References, Paths and Addresses](Addressing)
 * Location Transparency
