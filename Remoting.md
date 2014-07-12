@@ -68,7 +68,8 @@ akka {
 using(var system = ActorSystem.Create("MyClient", config))
 {
     //get a reference to the remote actor
-    var greeter = system.ActorSelection("akka.tcp://MyServer@localhost:8080/user/greeter");    
+    var greeter = system
+        .ActorSelection("akka.tcp://MyServer@localhost:8080/user/greeter");    
     //send a message to the remote actor
     greeter.Tell(new Greet { Who = "Roger" });
 
