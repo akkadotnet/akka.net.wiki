@@ -1,6 +1,6 @@
 This chapter describes how actors are identified and located within a possibly distributed actor system. It ties into the central idea that Actor Systems form intrinsic supervision hierarchies as well as that communication between actors is transparent with respect to their placement across multiple network nodes.
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/general/ActorPath.png" >
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/general/ActorPath.png" >
 
 The above image displays the relationship between the most important entities within an actor system, please read on for the details.
 
@@ -107,7 +107,7 @@ It may also be required during testing, when the test subject depends on being i
 ##The Interplay with Remote Deployment
 When an actor creates a child, the actor system’s deployer will decide whether the new actor resides in the same CLR or on another node. In the second case, creation of the actor will be triggered via a network connection to happen in a different JVM and consequently within a different actor system. The remote system will place the new actor below a special path reserved for this purpose and the supervisor of the new actor will be a remote actor reference (representing that actor which triggered its creation). In this case, context.parent (the supervisor reference) and context.path.parent (the parent node in the actor’s path) do not represent the same actor. However, looking up the child’s name within the supervisor will find it on the remote node, preserving logical structure e.g. when sending to an unresolved actor reference.
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/general/RemoteDeployment.png" >
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/general/RemoteDeployment.png" >
 
 ##What is the Address part used for?
 When sending an actor reference across the network, it is represented by its path. Hence, the path must fully encode all information necessary to send messages to the underlying actor. This is achieved by encoding protocol, host and port in the address part of the path string. When an actor system receives an actor path from a remote node, it checks whether that path’s address matches the address of this actor system, in which case it will be resolved to the actor’s local reference. Otherwise, it will be represented by a remote actor reference.
