@@ -58,7 +58,7 @@
 * FSM (Java with Lambda Support)
 
 ### Information for Akka Developers
-* Building Akka
+* [[Building and Distributing Akka.NET]]
 * Multi JVM Testing
 * I/O Layer Design
 * Developer Guidelines
@@ -66,15 +66,11 @@
 * Team
 
 ### Project Information
-* Migration Guides
-* Issue Tracking
-* Licenses
+* [Issue Tracking](https://github.com/akkadotnet/akka.net/issues?state=open)
+* [[Licenses]]
 * Sponsors
 * Project
 
 ### Additional Information
 * Frequently Asked Questions
 * Books
-* Other Language Bindings
-* Akka in OSGi
-* Incomplete List of HTTP Frameworks
