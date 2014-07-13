@@ -1,4 +1,6 @@
-# Message Delivery Reliability
+############################
+Message Delivery Reliability
+############################
 
 Akka helps you build reliable applications which make use of multiple processor
 cores in one machine (“scaling up”) or distributed across a computer network
