@@ -180,7 +180,7 @@ will bind your application to local-only deployment: an application may have to
 be designed differently (as opposed to just employing some message exchange
 patterns local to some actors) in order to be fit for running on a cluster of
 machines. Our credo is “design once, deploy any way you wish”, and to achieve
-this you should only rely on `The General Rules`_.
+this you should only rely on The [General Rules]().
 
 ###Reliability of Local Message Sends
 
@@ -206,7 +206,7 @@ exception while processing, that notification goes to the supervisor instead.
 This is in general not distinguishable from a lost message for an outside
 observer.
 
-##Ordering of Local Message Sends
+###Ordering of Local Message Sends
 
 Assuming strict FIFO mailboxes the abovementioned caveat of non-transitivity of
 the message ordering guarantee is eliminated under certain conditions. As you
@@ -253,14 +253,13 @@ throughput or lower latency by removing this guarantee again, which would mean
 that choosing between different implementations would allow trading guarantees
 versus performance.
 
-Higher-level abstractions
-=========================
+##Higher-level abstractions
+
 
 Based on a small and consistent tool set in Akka's core, Akka also provides
 powerful, higher-level abstractions on top it.
 
-Messaging Patterns
-------------------
+###Messaging Patterns
 
 As discussed above a straight-forward answer to the requirement of reliable
 delivery is an explicit ACK–RETRY protocol. In its simplest form this requires
@@ -280,8 +279,7 @@ idempotent on the level of the business logic.
 Another example of implementing all three requirements is shown at
 :ref:`reliable-proxy` (which is now superseded by :ref:`at-least-once-delivery`).
 
-Event Sourcing
---------------
+###Event Sourcing
 
 Event sourcing (and sharding) is what makes large websites scale to
 billions of users, and the idea is quite simple: when a component (think actor)
@@ -297,8 +295,7 @@ easily be reconstructed by replaying the event stream (usually employing
 snapshots to speed up the process). :ref:`event-sourcing` is supported by
 Akka Persistence.
 
-Mailbox with Explicit Acknowledgement
--------------------------------------
+###Mailbox with Explicit Acknowledgement
 
 By implementing a custom mailbox type it is possible retry message processing
 at the receiving actor’s end in order to handle temporary failures. This
@@ -310,10 +307,7 @@ do apply.
 
 An example implementation of this pattern is shown at :ref:`mailbox-acking`.
 
-.. _deadletters:
-
-Dead Letters
-============
+##Dead Letters
 
 Messages which cannot be delivered (and for which this can be ascertained) will
 be delivered to a synthetic actor called ``/deadLetters``. This delivery
@@ -321,8 +315,7 @@ happens on a best-effort basis; it may fail even within the local JVM (e.g.
 during actor termination). Messages sent via unreliable network transports will
 be lost without turning up as dead letters.
 
-What Should I Use Dead Letters For?
------------------------------------
+###What Should I Use Dead Letters For?
 
 The main use of this facility is for debugging, especially if an actor send
 does not arrive consistently (where usually inspecting the dead letters will
@@ -338,8 +331,7 @@ The dead letter service follows the same rules with respect to delivery
 guarantees as all other message sends, hence it cannot be used to implement
 guaranteed delivery. 
 
-How do I Receive Dead Letters?
-------------------------------
+###How do I Receive Dead Letters?
 
 An actor can subscribe to class :class:`akka.actor.DeadLetter` on the event
 stream, see :ref:`event-stream-java` (Java) or :ref:`event-stream-scala`
@@ -352,8 +344,7 @@ determine that a send operation is failed, which for a remote send can be the
 local system (if no network connection can be established) or the remote one
 (if the actor you are sending to does not exist at that point in time).
 
-Dead Letters Which are (Usually) not Worrisome
-----------------------------------------------
+###Dead Letters Which are (Usually) not Worrisome
 
 Every time an actor does not terminate by its own decision, there is a chance
 that some messages which it sends to itself are lost. There is one which
