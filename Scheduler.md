@@ -7,8 +7,8 @@ you go look then?  Look no further than ``ActorSystem``! There you find the
 used internally for scheduling things to happen at specific points in time.
 
 You can schedule sending of messages to actors and execution of tasks
-(functions or Runnable).  You will get a ``Cancellable`` back that you can call
-:meth:`cancel` on to cancel the execution of the scheduled operation.
+(Action delegate).  You will get a ``Task`` back.
+By providing a `CancellationTokenSource` you can cancel the scheduled task.
 
 > **warning**<br/>
 Scheduling timing is inexact.
