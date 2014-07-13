@@ -38,7 +38,7 @@ https://github.com/akkadotnet/akka.net/issues/157
 * Cluster Specification (Not ported to Akka.NET yet)
 * Cluster Usage (Not ported to Akka.NET yet)
 * [[Remoting]]
-* Serialization
+* [[Serialization]]
 * I/O (Not ported to Akka.NET yet)
 * Using TCP
 * Using UDP
