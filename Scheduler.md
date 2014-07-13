@@ -2,8 +2,8 @@
 
 Sometimes the need for making things happen in the future arises, and where do
 you go look then?  Look no further than ``ActorSystem``! There you find the
-:meth:`scheduler` method that returns an instance of
-:class:`akka.actor.Scheduler`, this instance is unique per ActorSystem and is
+`Scheduler` property that returns an instance of
+`Akka.Actor.Scheduler`, this instance is unique per ActorSystem and is
 used internally for scheduling things to happen at specific points in time.
 
 You can schedule sending of messages to actors and execution of tasks
