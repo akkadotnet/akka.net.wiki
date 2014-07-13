@@ -29,9 +29,9 @@ system
 The above example will schedule "someMessage" to be sent to "someActor" every 5 seconds.
 
 > **warning**<br/>
-If you schedule Runnable instances you should be extra careful
+If you schedule a closure you should be extra careful
 to not pass or close over unstable references. In practice this means that you should
-not call methods on the enclosing Actor from within the Runnable.
-If you need to schedule an invocation it is better to use the ``schedule()``
+not call methods on the enclosing Actor from within the closure.
+If you need to schedule an invocation it is better to use the ``Schedule()``
 variant accepting a message and an ``ActorRef`` to schedule a message to self
 (containing the necessary parameters) and then call the method when the message is received.
