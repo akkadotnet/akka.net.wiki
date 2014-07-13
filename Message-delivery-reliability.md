@@ -1,6 +1,4 @@
-############################
-Message Delivery Reliability
-############################
+# Message Delivery Reliability
 
 Akka helps you build reliable applications which make use of multiple processor
 cores in one machine (“scaling up”) or distributed across a computer network
@@ -109,10 +107,7 @@ implementation; it is always possible to add stronger reliability on top of
 basic ones, but it is not possible to retro-actively remove reliability in order
 to gain more performance.
 
-.. _message-ordering:
-
-Discussion: Message Ordering
-----------------------------
+##Discussion: Message Ordering
 
 The rule more specifically is that *for a given pair of actors, messages sent
 from the first to the second will not be received out-of-order.* This is
@@ -130,13 +125,12 @@ illustrated in the following:
       5) ``A2`` can see messages from ``A1`` interleaved with messages from ``A3``
       6) Since there is no guaranteed delivery, any of the messages may be dropped, i.e. not arrive at ``A2``
 
-.. note::
-
-  It is important to note that Akka’s guarantee applies to the order in which
-  messages are enqueued into the recipient’s mailbox. If the mailbox
-  implementation does not respect FIFO order (e.g. a :class:`PriorityMailbox`),
-  then the order of processing by the actor can deviate from the enqueueing
-  order.
+>**Note**<br/>
+It is important to note that Akka’s guarantee applies to the order in which
+messages are enqueued into the recipient’s mailbox. If the mailbox
+implementation does not respect FIFO order (e.g. a :class:`PriorityMailbox`),
+then the order of processing by the actor can deviate from the enqueueing
+order.
 
 Please note that this rule is **not transitive**:
 
@@ -153,19 +147,17 @@ Causal transitive ordering would imply that ``M2`` is never received before
 violated due to different message delivery latencies when ``A``, ``B`` and
 ``C`` reside on different network hosts, see more below.
 
-.. note::
+>**Note**<br/>
+Actor creation is treated as a message sent from the parent to the child,
+with the same semantics as discussed above. Sending a message to an actor in
+a way which could be reordered with this initial creation message means that
+the message might not arrive because the actor does not exist yet. An example
+where the message might arrive too early would be to create a remote-deployed
+actor R1, send its reference to another remote actor R2 and have R2 send a
+message to R1. An example of well-defined ordering is a parent which creates
+an actor and immediately sends a message to it.
 
-  Actor creation is treated as a message sent from the parent to the child,
-  with the same semantics as discussed above. Sending a message to an actor in
-  a way which could be reordered with this initial creation message means that
-  the message might not arrive because the actor does not exist yet. An example
-  where the message might arrive too early would be to create a remote-deployed
-  actor R1, send its reference to another remote actor R2 and have R2 send a
-  message to R1. An example of well-defined ordering is a parent which creates
-  an actor and immediately sends a message to it.
-
-Communication of failure
-........................
+###Communication of failure
 
 Please note, that the ordering guarantees discussed above only hold for user messages between actors. Failure of a child
 of an actor is communicated by special system messages that are not ordered relative to ordinary user messages. In
