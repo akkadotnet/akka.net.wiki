@@ -79,7 +79,7 @@ Normally stopping a child (i.e. not in response to a failure) will not automatic
 
 Please note that creating one-off actors from an all-for-one supervisor entails that failures escalated by the temporary actor will affect all the permanent ones. If this is not desired, install an intermediate supervisor; this can very easily be done by declaring a router of size 1 for the worker, see [[Routing]].
 
-#6 ###Example supervisor strategy
+####Example supervisor strategy
 
 ```csharp
 public class MyActor : UntypedActor
