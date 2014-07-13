@@ -30,8 +30,7 @@ As a supplementary part we give a few pointers at how to build stronger
 reliability on top of the built-in ones. The chapter closes by discussing the
 role of the “Dead Letter Office”.
 
-The General Rules
-=================
+##The General Rules
 
 These are the rules for message sends (i.e. the ``tell`` or ``!`` method, which
 also underlies the ``ask`` pattern):
@@ -172,10 +171,9 @@ particular:
 The reason for this is that internal system messages has their own mailboxes therefore the ordering of enqueue calls of
 a user and system message cannot guarantee the ordering of their dequeue times.
 
-The Rules for In-JVM (Local) Message Sends
-==========================================
+##The Rules for In-JVM (Local) Message Sends
 
-## Be careful what you do with this section!
+### Be careful what you do with this section!
 
 Relying on the stronger reliability in this section is not recommended since it
 will bind your application to local-only deployment: an application may have to
@@ -184,8 +182,7 @@ patterns local to some actors) in order to be fit for running on a cluster of
 machines. Our credo is “design once, deploy any way you wish”, and to achieve
 this you should only rely on `The General Rules`_.
 
-Reliability of Local Message Sends
-----------------------------------
+###Reliability of Local Message Sends
 
 The Akka test suite relies on not losing messages in the local context (and for
 non-error condition tests also for remote deployment), meaning that we
