@@ -231,8 +231,7 @@ possibly non-exhaustive list of counter-indications is:
 This list has been compiled carefully, but other problematic scenarios may have
 escaped our analysis.
 
-How does Local Ordering relate to Network Ordering
---------------------------------------------------
+###How does Local Ordering relate to Network Ordering
 
 As explained in the previous paragraph local message sends obey transitive
 causal ordering under certain conditions. If the remote message transport would
