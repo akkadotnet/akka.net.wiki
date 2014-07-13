@@ -18,7 +18,7 @@ https://github.com/akkadotnet/akka.net/issues/157
 * [What is an Actor?](Actors)
 * [Supervision and Monitoring](Supervision)
 * [Actor References, Paths and Addresses](Addressing)
-* Location Transparency
+* [Location Transparency](Remoting)
 * Akka and the Java Memory Model
 * Message Delivery Reliability
 * [[Configuration]]
