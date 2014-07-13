@@ -70,12 +70,12 @@ Here's how a :class:`CircuitBreaker` would be configured for:
 Here's how the :class:`CircuitBreaker` would be used to protect an asynchronous
 call as well as a synchronous one:
 
-####Scala
+####F#
 
 .. includecode:: code/docs/circuitbreaker/CircuitBreakerDocSpec.scala
    :include: circuit-breaker-usage
 
-####Java
+####C#
 
 .. includecode:: code/docs/circuitbreaker/DangerousJavaActor.java
    :include: circuit-breaker-usage
