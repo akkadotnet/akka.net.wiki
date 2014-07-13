@@ -17,7 +17,7 @@ Now, the difficulty in designing such a system is how to decide who should super
 * If one actor depends on another actor for carrying out its duty, it should watch that other actor’s liveness and act upon receiving a termination notice. This is different from supervision, as the watching party has no influence on the supervisor strategy, and it should be noted that a functional dependency alone is not a criterion for deciding where to place a certain child actor in the hierarchy.
 There are of course always exceptions to these rules, but no matter whether you follow the rules or break them, you should always have a reason.
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/supervision/ErrorKernel.png" >
+<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/Supervision/ErrorKernel.png" >
 
 ##Configuration Container
 The actor system as a collaborating ensemble of actors is the natural unit for managing shared facilities like scheduling services, configuration, logging, etc. Several actor systems with different configuration may co-exist within the same JVM without problems, there is no global shared state within Akka itself. Couple this with the transparent communication between actor systems—within one node or across a network connection—to see that actor systems themselves can be used as building blocks in a functional hierarchy.
