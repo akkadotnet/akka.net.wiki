@@ -128,7 +128,7 @@ illustrated in the following:
 >**Note**<br/>
 It is important to note that Akka’s guarantee applies to the order in which
 messages are enqueued into the recipient’s mailbox. If the mailbox
-implementation does not respect FIFO order (e.g. a :class:`PriorityMailbox`),
+implementation does not respect FIFO order (e.g. a `PriorityMailbox`),
 then the order of processing by the actor can deviate from the enqueueing
 order.
 
@@ -175,8 +175,7 @@ a user and system message cannot guarantee the ordering of their dequeue times.
 The Rules for In-JVM (Local) Message Sends
 ==========================================
 
-Be careful what you do with this section!
------------------------------------------
+## Be careful what you do with this section!
 
 Relying on the stronger reliability in this section is not recommended since it
 will bind your application to local-only deployment: an application may have to
@@ -194,13 +193,13 @@ actually do apply the best effort to keep our tests stable. A local ``tell``
 operation can however fail for the same reasons as a normal method call can on
 the JVM:
 
-- :class:`StackOverflowError`
-- :class:`OutOfMemoryError`
-- other :class:`VirtualMachineError`
+- `StackOverflowError`
+- `OutOfMemoryError`
+- other :`VirtualMachineError`
 
 In addition, local sends can fail in Akka-specific ways:
 
-- if the mailbox does not accept the message (e.g. full BoundedMailbox)
+- if the mailbox does not accept the message (e.g. full `BoundedMailbox`)
 - if the receiving actor fails while processing the message or is already
   terminated
 
@@ -210,8 +209,7 @@ exception while processing, that notification goes to the supervisor instead.
 This is in general not distinguishable from a lost message for an outside
 observer.
 
-Ordering of Local Message Sends
--------------------------------
+##Ordering of Local Message Sends
 
 Assuming strict FIFO mailboxes the abovementioned caveat of non-transitivity of
 the message ordering guarantee is eliminated under certain conditions. As you
