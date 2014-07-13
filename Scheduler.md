@@ -44,38 +44,11 @@ Schedule to send the "Tick"-message to the ``tickActor`` after 0ms repeating eve
 .. includecode:: code/docs/actor/SchedulerDocTest.java
    :include: schedule-recurring
 
-##From ``akka.actor.ActorSystem``
+##From ``Akka.Actor.ActorSystem``
 -------------------------------
 
 .. includecode:: ../../../akka-actor/src/main/scala/akka/actor/ActorSystem.scala
    :include: scheduler
-
-
-##The Scheduler Interface for Implementors
-----------------------------------------
-
-The actual scheduler implementation is loaded reflectively upon
-:class:`ActorSystem` start-up, which means that it is possible to provide a
-different one using the ``akka.scheduler.implementation`` configuration
-property. The referenced class must implement the following interface:
-
-.. includecode:: ../../../akka-actor/src/main/java/akka/actor/AbstractScheduler.java
-   :include: scheduler
-
-The Cancellable interface
--------------------------
-
-Scheduling a task will result in a :class:`Cancellable` (or throw an
-:class:`IllegalStateException` if attempted after the scheduler’s shutdown).
-This allows you to cancel something that has been scheduled for execution.
-
-> **warning**<br/>
-This does not abort the execution of the task, if it had already been
-started.  Check the return value of ``cancel`` to detect whether the
-scheduled task was canceled or will (eventually) have run.
-
-.. includecode:: ../../../akka-actor/src/main/scala/akka/actor/Scheduler.scala
-   :include: cancellable
 
 ```csharp
 var system = ActorSystem.Create("MySystem");
