@@ -20,7 +20,7 @@ https://github.com/akkadotnet/akka.net/issues/157
 * [Actor References, Paths and Addresses](Addressing)
 * [Location Transparency](Remoting)
 * Akka and the Java Memory Model
-* Message Delivery Reliability
+* [Message Delivery Reliability]
 * [[Configuration]]
 
 ### Actors
