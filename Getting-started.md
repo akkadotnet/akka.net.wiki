@@ -1,6 +1,6 @@
 ####How to write your first actor:
 ```csharp
-//Create a message type that your actor will respond to
+//Create an (immutable) message type that your actor will respond to
 public class Greet
 {
     public Greet(string who)
