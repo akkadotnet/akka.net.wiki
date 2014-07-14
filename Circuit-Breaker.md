@@ -55,12 +55,12 @@ Here's how a :class:`CircuitBreaker` would be configured for:
   * a call timeout of 10 seconds 
   * a reset timeout of 1 minute
 
-####F#
+####F# Api
 
 .. includecode:: code/docs/circuitbreaker/CircuitBreakerDocSpec.cs
    :include: imports1,circuit-breaker-initialization
 
-####C#
+####C# Api
 
 .. includecode:: code/docs/circuitbreaker/DangerousJavaActor.fs
    :include: imports1,circuit-breaker-initialization
@@ -70,12 +70,12 @@ Here's how a :class:`CircuitBreaker` would be configured for:
 Here's how the :class:`CircuitBreaker` would be used to protect an asynchronous
 call as well as a synchronous one:
 
-####F#
+####F# Api
 
 .. includecode:: code/docs/circuitbreaker/CircuitBreakerDocSpec.scala
    :include: circuit-breaker-usage
 
-####C#
+####C# Api
 
 .. includecode:: code/docs/circuitbreaker/DangerousJavaActor.java
    :include: circuit-breaker-usage
