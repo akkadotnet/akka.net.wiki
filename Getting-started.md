@@ -31,4 +31,4 @@ var system = ActorSystem.Create("MySystem");
 //but rather a client or proxy to it
 var greeter = system.ActorOf<GreetingActor>("greeter");
 //send a message to the actor
-greeter.Tell(new Greet { Who = "Roger" });
+greeter.Tell(new Greet("Roger"));
