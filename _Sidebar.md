@@ -42,16 +42,16 @@
   * [[EventBus]]
   * [[Logging]]
   * [[Scheduler]]
-  * [Circuit Breaker]
+  * [[Circuit Breaker]]
 
 * HowTo: Common Patterns
-  * Scheduling Periodic Messages
+  * [[Scheduling Periodic Messages]]
   * Single-Use Actor Trees with High-Level Error Reporting
-  * Template Pattern
+  * [[Template Pattern]]
 
 * Experimental Modules
-  * Persistence (Not ported to Akka.NET yet)
-  * Multi Node Testing
+  * [[Persistence]] (Not ported to Akka.NET yet)
+  * [[Multi Node Testing]]
 
 * Information for Akka Developers
   * [[Building and Distributing Akka.NET]]
