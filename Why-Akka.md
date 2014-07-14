@@ -27,6 +27,6 @@ and much more. Any system with the need for high-throughput and low latency is a
 
 Actors let you manage service failures (Supervisors), load management (back-off strategies, timeouts and processing-isolation), as well as both horizontal and vertical scalability (add more cores and/or add more machines).
 
-Here's what some of the Akka.NET users have to say about how they are using Akka.NET: http://stackoverflow.com/questions/4493001/good-use-case-for-akka
+Here's what some of the Akka users have to say about how they are using Akka: http://stackoverflow.com/questions/4493001/good-use-case-for-akka
 
 All this in the ApacheV2-licensed open source project.
