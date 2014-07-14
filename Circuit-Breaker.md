@@ -24,7 +24,7 @@ the site that use the functionality unavailable, or perhaps show some cached con
 appropriate while the breaker is open.
 
 The Akka library provides an implementation of a circuit breaker called 
-:class:`akka.pattern.CircuitBreaker` which has the behavior described below.
+`Akka.Pattern.CircuitBreaker` which has the behavior described below.
 
 ##What do they do?
 
