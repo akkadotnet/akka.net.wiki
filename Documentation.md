@@ -25,6 +25,7 @@ https://github.com/akkadotnet/akka.net/issues/157
 
 ### Actors
 * [[Actors]]
+* [[Untyped Actors]]
 * Typed Actors
 * Fault Tolerance
 * [[Dispatchers]]
