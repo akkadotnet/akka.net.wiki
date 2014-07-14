@@ -3,7 +3,11 @@
 //Create a message type that your actor will respond to
 public class Greet
 {
-    public string Who { get; set; }
+    public Greet(string who)
+    {
+        Who = who;
+    }
+    public string Who { get;private set; }
 }
 
 //Create the actor class
