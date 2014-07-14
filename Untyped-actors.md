@@ -520,7 +520,7 @@ The UntypedActorContext setReceiveTimeout defines the inactivity timeout after w
 Please note that the receive timeout might fire and enqueue the ReceiveTimeout message right after another message was enqueued; hence it is not guaranteed that upon reception of the receive timeout there must have been an idle period beforehand as configured via this method.
 
 Once set, the receive timeout stays in effect (i.e. continues firing repeatedly after inactivity periods). Pass in Duration.Undefined to switch off this feature.
-
+```csharp
 import akka.actor.ActorRef;
 import akka.actor.ReceiveTimeout;
 import akka.actor.UntypedActor;
@@ -545,7 +545,8 @@ public class MyReceiveTimeoutUntypedActor extends UntypedActor {
     }
   }
 }
-Stopping actors
+```
+##Stopping actors
 Actors are stopped by invoking the stop method of a ActorRefFactory, i.e. ActorContext or ActorSystem. Typically the context is used for stopping child actors and the system for stopping top level actors. The actual termination of the actor is performed asynchronously, i.e. stop may return before the actor is stopped.
 
 Processing of the current message, if any, will continue before the actor is stopped, but additional messages in the mailbox will not be processed. By default these messages are sent to the deadLetters of the ActorSystem, but that depends on the mailbox implementation.
@@ -555,23 +556,25 @@ Termination of an actor proceeds in two steps: first the actor suspends its mail
 Upon ActorSystem.shutdown, the system guardian actors will be stopped, and the aforementioned process will ensure proper termination of the whole system.
 
 The postStop hook is invoked after an actor is fully stopped. This enables cleaning up of resources:
-
+```csharp
 @Override
 public void postStop() {
   // clean up resources here ...
 }
-Note
+```
+>**Note**<br/>
 Since stopping an actor is asynchronous, you cannot immediately reuse the name of the child you just stopped; this will result in an InvalidActorNameException. Instead, watch the terminating actor and create its replacement in response to the Terminated message which will eventually arrive.
 
-PoisonPill
+###PoisonPill
 You can also send an actor the akka.actor.PoisonPill message, which will stop the actor when the message is processed. PoisonPill is enqueued as ordinary messages and will be handled after messages that were already queued in the mailbox.
 
 Use it like this:
-
-myActor.tell(akka.actor.PoisonPill.getInstance(), sender);
-Graceful Stop
+```csharp
+myActor.Tell(Akka.Actor.PoisonPill.Instance, Sender);
+```
+###Graceful Stop
 gracefulStop is useful if you need to wait for termination or compose ordered termination of several actors:
-
+```csharp
 import static akka.pattern.Patterns.gracefulStop;
 import scala.concurrent.Await;
 import scala.concurrent.Future;
@@ -612,22 +615,24 @@ public class Manager extends UntypedActor {
     }
   };
 }
-When gracefulStop() returns successfully, the actor’s postStop() hook will have been executed: there exists a happens-before edge between the end of postStop() and the return of gracefulStop().
+```
+When `GracefulStop()` returns successfully, the actor’s `PostStop()` hook will have been executed: there exists a happens-before edge between the end of postStop() and the return of gracefulStop().
 
 In the above example a custom Manager.SHUTDOWN message is sent to the target actor to initiate the process of stopping the actor. You can use PoisonPill for this, but then you have limited possibilities to perform interactions with other actors before stopping the target actor. Simple cleanup tasks can be handled in postStop.
 
-Warning
+>**Warning**<br/>
 Keep in mind that an actor stopping and its name being deregistered are separate events which happen asynchronously from each other. Therefore it may be that you will find the name still in use after gracefulStop() returned. In order to guarantee proper deregistration, only reuse names from within a supervisor you control and only in response to a Terminated message, i.e. not for top-level actors.
 
-HotSwap
-Upgrade
+##HotSwap
+###Upgrade
 Akka supports hotswapping the Actor’s message loop (e.g. its implementation) at runtime. Use the getContext().become method from within the Actor. The hotswapped code is kept in a Stack which can be pushed (replacing or adding at the top) and popped.
 
-Warning
+>**Warning**<br/>
 Please note that the actor will revert to its original behavior when restarted by its Supervisor.
 
-To hotswap the Actor using getContext().become:
+To hotswap the Actor using `getContext().become`:
 
+```csharp
 import akka.japi.Procedure;
 public class HotSwapActor extends UntypedActor {
  
@@ -663,10 +668,12 @@ public class HotSwapActor extends UntypedActor {
     }
   }
 }
+```
 This variant of the become method is useful for many different things, such as to implement a Finite State Machine (FSM). It will replace the current behavior (i.e. the top of the behavior stack), which means that you do not use unbecome, instead always the next behavior is explicitly installed.
 
 The other way of using become does not replace but add to the top of the behavior stack. In this case care must be taken to ensure that the number of “pop” operations (i.e. unbecome) matches the number of “push” ones in the long run, otherwise this amounts to a memory leak (which is why this behavior is not the default).
 
+```csharp
 public class UntypedActorSwapper {
  
   public static class Swap {
@@ -707,14 +714,15 @@ public class UntypedActorSwapper {
   }
  
 }
-Stash
+```
+##Stash
 The UntypedActorWithStash class enables an actor to temporarily stash away messages that can not or should not be handled using the actor's current behavior. Upon changing the actor's message handler, i.e., right before invoking getContext().become() or getContext().unbecome(), all stashed messages can be "unstashed", thereby prepending them to the actor's mailbox. This way, the stashed messages can be processed in the same order as they have been received originally. An actor that extends UntypedActorWithStash will automatically get a deque-based mailbox.
 
-Note
+>**Note**<br/>
 The abstract class UntypedActorWithStash implements the marker interface RequiresMessageQueue<DequeBasedMessageQueueSemantics> which requests the system to automatically choose a deque based mailbox implementation for the actor. If you want more control over the mailbox, see the documentation on mailboxes: Mailboxes.
 
 Here is an example of the UntypedActorWithStash class in action:
-
+```csharp
 import akka.actor.UntypedActorWithStash;
 public class ActorWithProtocol extends UntypedActorWithStash {
   public void onReceive(Object msg) {
@@ -737,6 +745,7 @@ public class ActorWithProtocol extends UntypedActorWithStash {
     }
   }
 }
+```
 Invoking stash() adds the current message (the message that the actor received last) to the actor's stash. It is typically invoked when handling the default case in the actor's message handler to stash messages that aren't handled by the other cases. It is illegal to stash the same message twice; to do so results in an IllegalStateException being thrown. The stash may also be bounded in which case invoking stash() may lead to a capacity violation, which results in a StashOverflowException. The capacity of the stash can be configured using the stash-capacity setting (an Int) of the mailbox's configuration.
 
 Invoking unstashAll() enqueues messages from the stash to the actor's mailbox until the capacity of the mailbox (if any) has been reached (note that messages from the stash are prepended to the mailbox). In case a bounded mailbox overflows, a MessageQueueAppendFailedException is thrown. The stash is guaranteed to be empty after calling unstashAll().
@@ -745,40 +754,42 @@ The stash is backed by a scala.collection.immutable.Vector. As a result, even a 
 
 Note that the stash is part of the ephemeral actor state, unlike the mailbox. Therefore, it should be managed like other parts of the actor's state which have the same property. The UntypedActorWithStash implementation of preRestart will call unstashAll(), which is usually the desired behavior.
 
-Note
+>**Note**<br/>
 If you want to enforce that your actor can only work with an unbounded stash, then you should use the UntypedActorWithUnboundedStash class instead.
 
-Killing an Actor
+##Killing an Actor
 You can kill an actor by sending a Kill message. This will cause the actor to throw a ActorKilledException, triggering a failure. The actor will suspend operation and its supervisor will be asked how to handle the failure, which may mean resuming the actor, restarting it or terminating it completely. See What Supervision Means for more information.
 
-Use Kill like this:
+Use `Kill` like this:
 
-victim.tell(akka.actor.Kill.getInstance(), ActorRef.noSender());
-Actors and exceptions
+```csharp
+victim.Tell(Akka.Actor.Kill.Instance, ActorRef.NoSender);
+```
+##Actors and exceptions
 It can happen that while a message is being processed by an actor, that some kind of exception is thrown, e.g. a database exception.
 
-What happens to the Message
+###What happens to the Message
 If an exception is thrown while a message is being processed (i.e. taken out of its mailbox and handed over to the current behavior), then this message will be lost. It is important to understand that it is not put back on the mailbox. So if you want to retry processing of a message, you need to deal with it yourself by catching the exception and retry your flow. Make sure that you put a bound on the number of retries since you don't want a system to livelock (so consuming a lot of cpu cycles without making progress). Another possibility would be to have a look at the PeekMailbox pattern.
 
-What happens to the mailbox
+###What happens to the mailbox
 If an exception is thrown while a message is being processed, nothing happens to the mailbox. If the actor is restarted, the same mailbox will be there. So all messages on that mailbox will be there as well.
 
-What happens to the actor
+###What happens to the actor
 If code within an actor throws an exception, that actor is suspended and the supervision process is started (see Supervision and Monitoring). Depending on the supervisor’s decision the actor is resumed (as if nothing happened), restarted (wiping out its internal state and starting from scratch) or terminated.
 
-Initialization patterns
+##Initialization patterns
 The rich lifecycle hooks of Actors provide a useful toolkit to implement various initialization patterns. During the lifetime of an ActorRef, an actor can potentially go through several restarts, where the old instance is replaced by a fresh one, invisibly to the outside observer who only sees the ActorRef.
 
 One may think about the new instances as "incarnations". Initialization might be necessary for every incarnation of an actor, but sometimes one needs initialization to happen only at the birth of the first instance when the ActorRef is created. The following sections provide patterns for different initialization needs.
 
-Initialization via constructor
+###Initialization via constructor
 Using the constructor for initialization has various benefits. First of all, it makes it possible to use val fields to store any state that does not change during the life of the actor instance, making the implementation of the actor more robust. The constructor is invoked for every incarnation of the actor, therefore the internals of the actor can always assume that proper initialization happened. This is also the drawback of this approach, as there are cases when one would like to avoid reinitializing internals on restart. For example, it is often useful to preserve child actors across restarts. The following section provides a pattern for this case.
 
-Initialization via preStart
+###Initialization via preStart
 The method preStart() of an actor is only called once directly during the initialization of the first instance, that is, at creation of its ActorRef. In the case of restarts, preStart() is called from postRestart(), therefore if not overridden, preStart() is called on every incarnation. However, overriding postRestart() one can disable this behavior, and ensure that there is only one call to preStart().
 
 One useful usage of this pattern is to disable creation of new ActorRefs for children during restarts. This can be achieved by overriding preRestart():
-
+```csharp
 @Override
 public void preStart() {
   // Initialize children here
@@ -799,13 +810,14 @@ public void preRestart(Throwable reason, Option<Object> message)
   // Keep the call to postStop(), but no stopping of children
   postStop();
 }
+```
 Please note, that the child actors are still restarted, but no new ActorRef is created. One can recursively apply the same principles for the children, ensuring that their preStart() method is called only at the creation of their refs.
 
 For more information see What Restarting Means.
 
-Initialization via message passing
+###Initialization via message passing
 There are cases when it is impossible to pass all the information needed for actor initialization in the constructor, for example in the presence of circular dependencies. In this case the actor should listen for an initialization message, and use become() or a finite state-machine state transition to encode the initialized and uninitialized states of the actor.
-
+```csharp
 private String initializeMe = null;
  
 @Override
@@ -821,7 +833,8 @@ public void onReceive(Object message) throws Exception {
     });
   }
 }
+```
 If the actor may receive messages before it has been initialized, a useful tool can be the Stash to save messages until the initialization finishes, and replaying them after the actor became initialized.
 
-Warning
+>**Warning**<br/>
 This pattern should be used with care, and applied only when none of the patterns above are applicable. One of the potential issues is that messages might be lost when sent to remote actors. Also, publishing an ActorRef in an uninitialized state might lead to the condition that it receives a user message before the initialization has been done.
