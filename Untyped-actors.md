@@ -35,28 +35,11 @@ public class MyUntypedActor : UntypedActor
 ###Props
 Props is a configuration class to specify options for the creation of actors, think of it as an immutable and thus freely shareable recipe for creating an actor including associated deployment information (e.g. which dispatcher to use, see more below). Here are some examples of how to create a Props instance.
 ```csharp
-import akka.actor.Props;
-import akka.japi.Creator;
-static class MyActorC implements Creator<MyActor> {
-  @Override public MyActor create() {
-    return new MyActor("...");
-  }
-}
- 
   Props props1 = Props.Create(typeof(MyUntypedActor));
-  Props props2 = Props.Create(typeof(MyActor), "...");
-  Props props3 = Props.Create(() => new MyActorC());
+  Props props2 = Props.Create(() => new MyActor(..), "...");
 ```
 The second line shows how to pass constructor arguments to the Actor being created. The presence of a matching constructor is verified during construction of the Props object, resulting in an IllegalArgumentEception if no or multiple matching constructors are found.
 
-The third line demonstrates the use of a Creator. The creator class must be static, which is verified during Props construction. The type parameter’s upper bound is used to determine the produced actor class, falling back to Actor if fully erased. An example of a parametric factory could be:
-```csharp
-static class ParametricCreator<T extends MyActor> implements Creator<T> {
-  @Override public T create() {
-    // ... fabricate actor here
-  }
-}
-```
 >**Note**<br/>
 In order for mailbox requirements—like using a deque-based mailbox for actors using the stash—to be picked up, the actor type needs to be known before creating it, which is what the Creator type argument allows. Therefore make sure to use the specific type for your actors wherever possible.
 
