@@ -11,19 +11,24 @@ Actors in Java are implemented by extending the UntypedActor class and implement
 
 Here is an example:
 ```csharp
-import akka.actor.UntypedActor;
-import akka.event.Logging;
-import akka.event.LoggingAdapter;
+using Akka.Actor.UntypedActor;
+using Akka.Event.Logging;
+using Akka.Event.LoggingAdapter;
  
-public class MyUntypedActor extends UntypedActor {
-  LoggingAdapter log = Logging.getLogger(getContext().system(), this);
+public class MyUntypedActor : UntypedActor 
+{
+  LoggingAdapter log = Logging.GetLogger(Context);
  
-  public void onReceive(Object message) throws Exception {
-    if (message instanceof String) {
-      log.info("Received String message: {}", message);
-      getSender().tell(message, getSelf());
-    } else
-      unhandled(message);
+  public override void OnReceive(object message)
+  {
+    if (message is String) {
+      log.Info("Received String message: {0}", message);
+      Sender.Tell(message);
+    } 
+    else
+    {
+      Unhandled(message);
+    }
   }
 }
 ```
