@@ -38,9 +38,9 @@ static class MyActorC implements Creator<MyActor> {
   }
 }
  
-  Props props1 = Props.create(MyUntypedActor.class);
-  Props props2 = Props.create(MyActor.class, "...");
-  Props props3 = Props.create(new MyActorC());
+  Props props1 = Props.Create(typeof(MyUntypedActor));
+  Props props2 = Props.Create(typeof(MyActor), "...");
+  Props props3 = Props.Create(() => new MyActorC());
 ```
 The second line shows how to pass constructor arguments to the Actor being created. The presence of a matching constructor is verified during construction of the Props object, resulting in an IllegalArgumentEception if no or multiple matching constructors are found.
 
