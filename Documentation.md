@@ -5,8 +5,8 @@
 https://github.com/akkadotnet/akka.net/issues/157
 
 ### Introduction
-* [[What is Akka?]]
-* [[Why Akka?]]
+* [[What is Akka]]?
+* [[Why Akka]]?
 * [[Getting Started]]
 * The Obligatory Hello World
 * Use-case and Deployment Scenarios
