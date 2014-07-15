@@ -62,7 +62,7 @@
 * Project Information
   * [Issue Tracking](https://github.com/akkadotnet/akka.net/issues?state=open)
   * [[Licenses]]
-  * Sponsors
+  * [[Sponsors]]
   * Project
 
 * Additional Information
