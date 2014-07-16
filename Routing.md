@@ -33,12 +33,12 @@ Different routing strategies can be used, according to your application's needs.
 ###Broadcast
 The broadcast router will as the name implies, broadcast any message to all of its routees.
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/BroadcastRouter.png" height="200px">
+[[/images/BroadcastRouter.png|height=200px]]
 
 ###RoundRobin
 A Router that uses round-robin to select a connection. For concurrent calls, round robin is just a best effort. 
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/RoundRobinRouter.png" height="200px">
+[[/images/roundRobinRouter.png|height=200px]]
 
 ###ConsistentHash
 A Router that uses consistent hashing to select a connection based on the sent message.
@@ -51,24 +51,24 @@ There is 3 ways to define what data to use for the consistent hash key.
 
 These ways to define the consistent hash key can be use together and at the same time for one router. The hashMapping is tried first.
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHashRouter.png" height="200px">
+[[/images/ConsistentHashRouter.png|height=200px]]
 
 ####Usecase
 `ConsistentHash` can be very useful when dealing with **"Commands"** in the sense of **CQRS** or **Domain Driven Design**.
 For example, let's assume we have the following incoming sequence of **"Customer Commands"**:
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHash1.png" width="375px">
+[[/images/ConsistentHash1.png|height=200px]]
 
 In this case we might want to group all messages based on **"Customer ID"** (ID in the diagram).
 By using a `ConsistentHash` router we can now process multiple commands in parallel for different Customers, while still processing messages for each specific Customer in ordered sequence, and thus preventing us from getting race conditions with ourselves when applying each command on each customer entity.
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ConsistentHash2.png" width="800px">
+[[/images/ConsistentHash2.png]]
 
 ###ScatterGatherFirstCompleted
 Simple router that broadcasts the message to all routees, and replies with the first response. 
 You have to defin the 'within: Duration' parameter (f.e: within = 10 seconds). 
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/ScatterGatherFirstCompletedRouter.png" height="200px">
+[[/images/ScatterGatherFirstCompletedRouter.png|height=200px]]
 
 ###Random
 A Router that randomly selects one of the target connections to send a message to.
@@ -83,7 +83,7 @@ A Router that tries to send to the non-suspended routee with fewest messages in 
 * Pick routee with fewest pending messages in mailbox
 * Pick any remote routee, remote actors are consider lowest priority, since their mailbox size is unknown
 
-<img src="https://raw.githubusercontent.com/akkadotnet/akka.net/dev/documentation/images/routers/SmallestMailbox.png" width="400px">
+[[/images/SmallestMailbox.png|width=400px]]
 
 ##Pools vs. Groups
 ###Pools
