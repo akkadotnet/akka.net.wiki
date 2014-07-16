@@ -38,7 +38,7 @@ The broadcast router will as the name implies, broadcast any message to all of i
 ###RoundRobin
 A Router that uses round-robin to select a connection. For concurrent calls, round robin is just a best effort. 
 
-[[/images/roundRobinRouter.png|height=200px]]
+[[/images/RoundRobinRouter.png|height=200px]]
 
 ###ConsistentHash
 A Router that uses consistent hashing to select a connection based on the sent message.
@@ -57,7 +57,7 @@ These ways to define the consistent hash key can be use together and at the same
 `ConsistentHash` can be very useful when dealing with **"Commands"** in the sense of **CQRS** or **Domain Driven Design**.
 For example, let's assume we have the following incoming sequence of **"Customer Commands"**:
 
-[[/images/ConsistentHash1.png|height=200px]]
+[[/images/ConsistentHash1.png|width=500px]]
 
 In this case we might want to group all messages based on **"Customer ID"** (ID in the diagram).
 By using a `ConsistentHash` router we can now process multiple commands in parallel for different Customers, while still processing messages for each specific Customer in ordered sequence, and thus preventing us from getting race conditions with ourselves when applying each command on each customer entity.
