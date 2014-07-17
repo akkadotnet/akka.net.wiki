@@ -23,7 +23,8 @@ akka {
 ```csharp
 var config = ConfigurationFactory.ParseString(@"
 akka.remote.helios.tcp {
-              transport-class = ""Akka.Remote.Transport.Helios.HeliosTcpTransport, Akka.Remote""
+              transport-class = 
+           ""Akka.Remote.Transport.Helios.HeliosTcpTransport, Akka.Remote""
               transport-protocol = tcp
               port = 8091
               hostname = ""127.0.0.1""
