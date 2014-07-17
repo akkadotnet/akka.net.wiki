@@ -26,8 +26,6 @@ public class GreetingActor : UntypedActor
     }
 }
 ```
-Read more about [[Untyped actors]].
-
 ####..or using the `TypedActor` API
 ```csharp
 public class GreetingActor : TypedActor , IHandle<Greet>
@@ -38,7 +36,7 @@ public class GreetingActor : TypedActor , IHandle<Greet>
     }
 }
 ```
-Read more about [[Typed actors]].
+
 
 ####Usage:
 ```csharp
@@ -50,3 +48,7 @@ var system = ActorSystem.Create("MySystem");
 var greeter = system.ActorOf<GreetingActor>("greeter");
 //send a message to the actor
 greeter.Tell(new Greet("World"));
+```
+See also:
+- [[Untyped actors]].
+- [[Typed actors]].
