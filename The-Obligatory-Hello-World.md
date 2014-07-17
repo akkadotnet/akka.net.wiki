@@ -1,5 +1,5 @@
 ## Hello World using the C# API
-####How to write your first actor:
+####Code:
 ```csharp
 //Create an (immutable) message type that your actor will respond to
 public class Greet
