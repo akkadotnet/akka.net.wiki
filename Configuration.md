@@ -96,3 +96,31 @@ which contains the configuration in a form that is used by the ActorSystem.
 var section = (AkkaConfigurationSection)ConfigurationManager.GetSection("akka");
 var system = ActorSystem.Create("Mysystem", section.AkkaConfig);
 ```
+
+## Fluent Configuration
+
+>**Warning!**<br/>
+The fluent configuration support is experimental and might change or be removed.
+
+```csharp
+var fluentConfig = FluentConfig.Begin()
+    .StdOutLogLevel(LogLevel.DebugLevel)
+    .LogConfigOnStart(true)
+    .LogLevel(LogLevel.ErrorLevel)   
+    .LogLocal(
+        receive: true,
+        autoReceive: true,
+        lifecycle: true,
+        eventStream: true,
+        unhandled: true
+    )
+    .LogRemote(
+        lifecycleEvents: LogLevel.DebugLevel,
+        receivedMessages: true,
+        sentMessages: true
+    )
+    .StartRemotingOn("localhost", 8081)
+    .Build();
+
+var system = ActorSystem.Create("MyServer", fluentConfig);
+```
