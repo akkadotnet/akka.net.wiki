@@ -26,13 +26,13 @@ public class GreetingActor : UntypedActor
     }
 }
 ```
-####Or using the `TypedActor` API
+####..or using the `TypedActor` API
 ```csharp
 public class GreetingActor : TypedActor , IHandle<Greet>
 {
     public void Handle(Greet greet)
     {
-        Console.WriteLine("Hello {0}!", m.Who);
+        Console.WriteLine("Hello {0}!", greet.Who);
     }
 }
 ```
