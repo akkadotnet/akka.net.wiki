@@ -90,7 +90,7 @@ provider = "Akka.Remote.RemoteActorRefProvider, Akka.Remote"
   </akka>
 </configuration>
 ```
-We can now use the ConfigurationManager to retrieve the "akka" section and use it's AkkaConfig property,
+We can now use the `ConfigurationManager` to retrieve the "akka" section and use it's `AkkaConfig` property,
 which contains the configuration in a form that is used by the ActorSystem.
 ```csharp
 var section = (AkkaConfigurationSection)ConfigurationManager.GetSection("akka");
