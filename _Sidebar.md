@@ -46,8 +46,7 @@
 
 * HowTo: Common Patterns
   * [[Scheduling Periodic Messages]]
-  * Single-Use Actor Trees with High-Level Error Reporting
-  * [[Template Pattern]]
+  * [[Single-Use Actor Trees with High-Level Error Reporting]]
 
 * Experimental Modules
   * [[Persistence]] (Not ported to Akka.NET yet)
@@ -63,8 +62,8 @@
   * [Issue Tracking](https://github.com/akkadotnet/akka.net/issues?state=open)
   * [[Licenses]]
   * [[Sponsors]]
-  * Project
+  * [[Project]]
 
 * Additional Information
-  * Frequently Asked Questions
-  * Books
+  * [[Frequently Asked Questions]]
+  * [[Books]]
