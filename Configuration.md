@@ -75,9 +75,9 @@ provider = "Akka.Remote.RemoteActorRefProvider, Akka.Remote"
               }
             }
             remote {
-              #this is the new upcoming remoting support, which enables multiple transports
               helios.tcp {
-                  transport-class = "Akka.Remote.Transport.Helios.HeliosTcpTransport, Akka.Remote"
+                  transport-class = 
+            "Akka.Remote.Transport.Helios.HeliosTcpTransport, Akka.Remote"
                   #applied-adapters = []
                   transport-protocol = tcp
                   port = 8091
