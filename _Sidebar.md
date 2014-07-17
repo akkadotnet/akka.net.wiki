@@ -2,9 +2,9 @@
   * [[What is Akka]]?
   * [[Why Akka]]?
   * [[Getting Started]]
-  * The Obligatory Hello World
-  * Use-case and Deployment Scenarios
-  * Examples of use-cases for Akka
+  * [[The Obligatory Hello World]]
+  * [[Use-case and Deployment Scenarios]]
+  * [[Examples of use-cases for Akka]]
 
 * General
   * [Terminology, Concepts](Terminology)
