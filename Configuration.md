@@ -1,4 +1,7 @@
 ##HOCON Configuration
+
+Read more about the [[HOCON]] spec.
+
 ####Example config
 ```javascript
 akka {
