@@ -1,5 +1,5 @@
 ## Hello World using the C# API
-####Code:
+####Define a message:
 ```csharp
 //Create an (immutable) message type that your actor will respond to
 public class Greet
@@ -10,7 +10,10 @@ public class Greet
     }
     public string Who { get;private set; }
 }
+```
 
+####Define your actor using the `UntypedActor` API
+```csharp
 //Create the actor class
 public class GreetingActor : UntypedActor
 {
@@ -20,6 +23,16 @@ public class GreetingActor : UntypedActor
             .Match()
             //this can be done with "if (message is Greet)" if you prefer
             .With<Greet>(m => Console.WriteLine("Hello {0}!", m.Who));
+    }
+}
+```
+####Or using the `TypedActor` API
+```csharp
+public class GreetingActor : TypedActor , IHandle<Greet>
+{
+    public void Handle(Greet greet)
+    {
+        Console.WriteLine("Hello {0}!", m.Who);
     }
 }
 ```
