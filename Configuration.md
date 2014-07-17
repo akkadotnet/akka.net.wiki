@@ -29,10 +29,10 @@ var system = ActorSystem.Create("Mysystem",config);
 
 Using a .NET config file:
 
-(!) WARNING:
+>**WARNING:**<br/>
 Be extra careful when copying the configuration from hardcoded strings. Be on alert for double quotation marks, which may cause failures during ActorSystem creation.
 
-Example:
+####Example:
 
 The below string in the .config file is incorrect.
 ```
@@ -44,7 +44,7 @@ This is the correct form.
 provider = "Akka.Remote.RemoteActorRefProvider, Akka.Remote"
 ```
 
-App.config
+####App.config
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
