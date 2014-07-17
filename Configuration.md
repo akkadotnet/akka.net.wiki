@@ -1,5 +1,3 @@
-Akka.NET uses the same HOCON notation configuration files as real Akka does.
-
 ##HOCON Configuration
 ####Example config
 ```javascript
@@ -55,7 +53,8 @@ provider = "Akka.Remote.RemoteActorRefProvider, Akka.Remote"
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <configSections>
-    <section name="akka" type="Akka.Configuration.Hocon.AkkaConfigurationSection, Akka" />
+    <section name="akka" 
+             type="Akka.Configuration.Hocon.AkkaConfigurationSection, Akka" />
   </configSections>
 
   <akka>
