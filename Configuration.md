@@ -31,7 +31,7 @@ akka.remote.helios.tcp {
 var system = ActorSystem.Create("Mysystem",config);
 ```
 
-###Using a .NET config file:
+####Using a .NET config file:
 
 >**WARNING:**<br/>
 Be extra careful when copying the configuration from hardcoded strings. Be on alert for double quotation marks, which may cause failures during ActorSystem creation.<br/>
@@ -45,7 +45,7 @@ This is the correct form.
 provider = "Akka.Remote.RemoteActorRefProvider, Akka.Remote"
 ```
 
-####App.config
+#####App.config
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
