@@ -1,33 +1,37 @@
 Akka.NET uses the same HOCON notation configuration files as real Akka does.
-However, we currently only utilize a few of the configuration values.
-The configuration library and parser does however support reading and using the full configuration, we just have to catch up with configurable Akka features.
 
-    # we use real Akka Hocon notation configs
-    akka {
-        actor {
-            default-dispatcher.throughput = 20
-        }
-        remote {
-            #this is the host and port the ActorSystem will listen to for connections
-            server {
-                host : 127.0.0.1
-                port : 8080
-            }
-        }
+##HOCON Configuration
+####Example config
+```javascript
+akka {
+    actor {
+        default-dispatcher.throughput = 20
     }
+    remote {
+          helios.tcp {
+              transport-class = "Akka.Remote.Transport.Helios.HeliosTcpTransport, Akka.Remote"
+              transport-protocol = tcp
+              port = 8091
+              hostname = "127.0.0.1"
+          }
+    }
+}
+```
 
-Using the config:
+####Using hardcoded HOCON config in C# API
 ```csharp
 var config = ConfigurationFactory.ParseString(@"
-akka.remote.server {
-            host : 127.0.0.1
-            port : 8080
-        }");
+akka.remote.helios.tcp {
+              transport-class = ""Akka.Remote.Transport.Helios.HeliosTcpTransport, Akka.Remote""
+              transport-protocol = tcp
+              port = 8091
+              hostname = ""127.0.0.1""
+          }");
 
 var system = ActorSystem.Create("Mysystem",config);
 ```
 
-Using a .NET config file:
+###Using a .NET config file:
 
 >**WARNING:**<br/>
 Be extra careful when copying the configuration from hardcoded strings. Be on alert for double quotation marks, which may cause failures during ActorSystem creation.
