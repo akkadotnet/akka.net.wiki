@@ -55,9 +55,9 @@
 
 * Information for Akka Developers
   * [[Building and Distributing Akka.NET]]
-  * Developer Guidelines
-  * Documentation Guidelines
-  * Team
+  * [[Developer Guidelines]]
+  * [[Documentation Guidelines]]
+  * [[Team]]
 
 * Project Information
   * [Issue Tracking](https://github.com/akkadotnet/akka.net/issues?state=open)
