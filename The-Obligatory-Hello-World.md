@@ -26,7 +26,7 @@ public class GreetingActor : UntypedActor
     }
 }
 ```
-Read more on [Untyped actors].
+Read more about [[Untyped actors]].
 
 ####..or using the `TypedActor` API
 ```csharp
@@ -38,6 +38,8 @@ public class GreetingActor : TypedActor , IHandle<Greet>
     }
 }
 ```
+Read more about [[Typed actors]].
+
 ####Usage:
 ```csharp
 //create a new actor system (a container for your actors)
