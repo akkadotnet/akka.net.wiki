@@ -29,6 +29,9 @@ var system = ActorSystem.Create("Mysystem",config);
 
 Using a .NET config file:
 
+(!) WARNING:
+Be extra careful when copying the configuration from hardcoded strings. Be on alert for double quotation marks, which may cause failures during ActorSystem creation.
+
 App.config
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -45,7 +48,7 @@ App.config
             stdout-loglevel = INFO
             loglevel = ERROR
             actor {
-              provider = ""Akka.Remote.RemoteActorRefProvider, Akka.Remote""
+              provider = "Akka.Remote.RemoteActorRefProvider, Akka.Remote"
               debug {
                   receive = on
                   autoreceive = on
@@ -57,11 +60,11 @@ App.config
             remote {
               #this is the new upcoming remoting support, which enables multiple transports
               helios.tcp {
-                  transport-class = ""Akka.Remote.Transport.Helios.HeliosTcpTransport, Akka.Remote""
+                  transport-class = "Akka.Remote.Transport.Helios.HeliosTcpTransport, Akka.Remote"
                   #applied-adapters = []
                   transport-protocol = tcp
                   port = 8091
-                  hostname = ""127.0.0.1""
+                  hostname = "127.0.0.1"
               }
             log-remote-lifecycle-events = INFO
           }
