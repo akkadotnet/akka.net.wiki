@@ -32,6 +32,18 @@ Using a .NET config file:
 (!) WARNING:
 Be extra careful when copying the configuration from hardcoded strings. Be on alert for double quotation marks, which may cause failures during ActorSystem creation.
 
+Example:
+
+The below string in the .config file is incorrect.
+```
+provider = ""Akka.Remote.RemoteActorRefProvider, Akka.Remote""
+```
+
+This is the correct form.
+```
+provider = "Akka.Remote.RemoteActorRefProvider, Akka.Remote"
+```
+
 App.config
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
