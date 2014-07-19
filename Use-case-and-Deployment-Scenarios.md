@@ -2,6 +2,28 @@
 
 ###Console Application
 
+```csharp
+namespace Foo.Bar
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var fluentConfig = FluentConfig.Begin()
+                .StartRemotingOn("localhost", 8081)
+                .Build();
+
+            using (var system = ActorSystem.Create("my-actor-server", fluentConfig))
+            {
+                var service1= system.ActorOf<Service1>("service1");
+                var service2 = system.ActorOf<Service2>("service2");
+                Console.ReadLine();
+            }
+        }
+    }
+}
+```
+
 ###Windows Service
 
 ###Asp.NET
