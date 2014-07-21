@@ -270,13 +270,13 @@ delivery is an explicit ACK–RETRY protocol. In its simplest form this requires
 
 The third becomes necessary by virtue of the acknowledgements not being guaranteed
 to arrive either. An ACK-RETRY protocol with business-level acknowledgements is
-supported by :ref:`at-least-once-delivery` of the Akka Persistence module. Duplicates can be
-detected by tracking the identifiers of messages sent via :ref:`at-least-once-delivery`.
+supported by [[At least once delivery]] of the Akka Persistence module. Duplicates can be
+detected by tracking the identifiers of messages sent via [[At least once delivery]].
 Another way of implementing the third part would be to make processing the messages
 idempotent on the level of the business logic.
 
 Another example of implementing all three requirements is shown at
-:ref:`reliable-proxy` (which is now superseded by :ref:`at-least-once-delivery`).
+:ref:`reliable-proxy` (which is now superseded by [[At least once delivery]]).
 
 ###Event Sourcing
 
@@ -332,7 +332,7 @@ guaranteed delivery.
 
 ###How do I Receive Dead Letters?
 
-An actor can subscribe to class :class:`akka.actor.DeadLetter` on the event
+An actor can subscribe to class `Akka.Actor.DeadLetter` on the event
 stream, see [[event stream]] for how to do that. The subscribed actor will then receive all dead
 letters published in the (local) system from that point onwards. Dead letters
 are not propagated over the network, if you want to collect them in one place
@@ -347,9 +347,9 @@ local system (if no network connection can be established) or the remote one
 Every time an actor does not terminate by its own decision, there is a chance
 that some messages which it sends to itself are lost. There is one which
 happens quite easily in complex shutdown scenarios that is usually benign:
-seeing a :class:`akka.dispatch.Terminate` message dropped means that two
+seeing a `Akka.Dispatch.Terminate` message dropped means that two
 termination requests were given, but of course only one can succeed. In the
-same vein, you might see :class:`akka.actor.Terminated` messages from children
+same vein, you might see `Akka.Actor.Terminated` messages from children
 while stopping a hierarchy of actors turning up in dead letters if the parent
 is still watching the child when the parent terminates.
 
