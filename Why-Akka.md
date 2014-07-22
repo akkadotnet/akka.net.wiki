@@ -1,4 +1,4 @@
-##What features can the Akka.NET platform offer, over the competition?
+## What features can the Akka.NET platform offer, over the competition?
 Akka.NET provides scalable real-time transaction processing.
 
 Akka.NET is an unified runtime and programming model for:
@@ -12,7 +12,7 @@ Akka.NET is a very scalable piece of software, not only in the context of perfor
 
 You can choose to include only the parts of Akka.NET you need in your application and then there's the whole package, the Akka.NET Microkernel, which is a standalone container to deploy your Akka.NET application in. With CPUs growing more and more cores every cycle, Akka.NET is the alternative that provides outstanding performance even if you're only running it on one machine. Akka.NET also supplies a wide array of concurrency-paradigms, allowing users to choose the right tool for the job.
 
-##What's a good use-case for Akka.NET?
+## What's a good use-case for Akka.NET?
 We see Akka.NET being adopted by many large organizations in a big range of industries:
 
 * Investment and Merchant Banking
