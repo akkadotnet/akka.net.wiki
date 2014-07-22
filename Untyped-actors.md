@@ -2,11 +2,11 @@ The Actor Model provides a higher level of abstraction for writing concurrent an
 
 The API of Akka’s Actors is similar to Scala Actors which has borrowed some of its syntax from Erlang.
 
-##Creating Actors
+## Creating Actors
 >**Note**<br/>
 Since Akka enforces parental supervision every actor is supervised and (potentially) the supervisor of its children, it is advisable that you familiarize yourself with Actor Systems and Supervision and Monitoring and it may also help to read Actor References, Paths and Addresses.
 
-###Defining an Actor class
+### Defining an Actor class
 Actors in Java are implemented by extending the UntypedActor class and implementing the onReceive method. This method takes the message as a parameter.
 
 Here is an example:
@@ -32,7 +32,7 @@ public class MyUntypedActor : UntypedActor
   }
 }
 ```
-###Props
+### Props
 Props is a configuration class to specify options for the creation of actors, think of it as an immutable and thus freely shareable recipe for creating an actor including associated deployment information (e.g. which dispatcher to use, see more below). Here are some examples of how to create a Props instance.
 ```csharp
   Props props1 = Props.Create(typeof(MyUntypedActor));
@@ -43,7 +43,7 @@ The second line shows how to pass constructor arguments to the Actor being creat
 >**Note**<br/>
 In order for mailbox requirements—like using a deque-based mailbox for actors using the stash—to be picked up, the actor type needs to be known before creating it, which is what the Creator type argument allows. Therefore make sure to use the specific type for your actors wherever possible.
 
-###Recommended Practices
+### Recommended Practices
 It is a good idea to provide static factory methods on the UntypedActor which help keeping the creation of suitable Props as close to the actor definition as possible. This also allows usage of the Creator-based methods which statically verify that the used constructor actually exists instead relying only on a runtime check.
 ```csharp
 public class DemoActor extends UntypedActor {
@@ -104,7 +104,7 @@ The name parameter is optional, but you should preferably name your actors, sinc
 
 Actors are automatically started asynchronously when created.
 
-###Dependency Injection
+### Dependency Injection
 If your UntypedActor has a constructor that takes parameters then those need to be part of the Props as well, as described above. But there are cases when a factory method must be used, for example when the actual constructor arguments are determined by a dependency injection framework.
 ```chsarp
 import akka.actor.Actor;
@@ -142,7 +142,7 @@ When using a dependency injection framework, actor beans MUST NOT have singleton
 
 Techniques for dependency injection and integration with dependency injection frameworks are described in more depth in the Using Akka with Dependency Injection guideline and the Akka Java Spring tutorial in Typesafe Activator.
 
-###The Inbox
+### The Inbox
 When writing code outside of actors which shall communicate with actors, the ask pattern can be a solution (see below), but there are two thing it cannot do: receiving multiple replies (e.g. by subscribing an `ActorRef` to a notification service) and watching other actors’ lifecycle. For these purposes there is the Inbox class:
 
 ```csharp
@@ -164,7 +164,7 @@ try {
   // timeout
 }
 ```
-##UntypedActor API
+## UntypedActor API
 The `UntypedActor` class defines only one abstract method, the above mentioned `OnReceive(object message)`, which implements the behavior of the actor.
 
 If the current actor behavior does not match a received message, it's recommended that you call the unhandled method, which by default publishes a new `Akka.Actor.UnhandledMessage(message, sender, recipient)` on the actor system’s event stream (set configuration item `akka.actor.debug.unhandled` to on to have them converted into actual `Debug` messages).
@@ -210,7 +210,7 @@ public void postStop() {
 ```
 The implementations shown above are the defaults provided by the UntypedActor class.
 
-###Actor Lifecycle
+### Actor Lifecycle
 
 [[/images/actor_lifecycle.png]]
 
@@ -222,7 +222,7 @@ An `ActorRef` always represents an incarnation (path and UID) not just a given p
 
 `ActorSelection` on the other hand points to the path (or multiple paths if wildcards are used) and is completely oblivious to which incarnation is currently occupying it. `ActorSelection` cannot be watched for this reason. It is possible to resolve the current incarnation's ActorRef living under the path by sending an `Identify` message to the `ActorSelection` which will be replied to with an `ActorIdentity` containing the correct reference (see Identifying Actors via Actor Selection). This can also be done with the resolveOne method of the `ActorSelection`, which returns a `Task` of the matching `ActorRef`.
 
-###Lifecycle Monitoring aka DeathWatch
+### Lifecycle Monitoring aka DeathWatch
 In order to be notified when another actor terminates (i.e. stops permanently, not temporary failure and restart), an actor may register itself for reception of the Terminated message dispatched by the other actor upon termination (see Stopping Actors). This service is provided by the DeathWatch component of the actor system.
 
 Registering a monitor is easy (see fourth line, the rest is for demonstrating the whole functionality):
@@ -257,7 +257,7 @@ Registering multiple times does not necessarily lead to multiple messages being 
 
 It is also possible to deregister from watching another actor’s liveliness using getContext().unwatch(target). This works even if the Terminated message has already been enqueued in the mailbox; after calling unwatch no Terminated message for that actor will be processed anymore.
 
-###Start Hook
+### Start Hook
 Right after starting the actor, its preStart method is invoked.
 
 ```chsarp
@@ -268,7 +268,7 @@ public void preStart() {
 ```
 This method is called when the actor is first created. During restarts it is called by the default implementation of postRestart, which means that by overriding that method you can choose whether the initialization code in this method is called only exactly once for this actor or for every restart. Initialization code which is part of the actor’s constructor will always be called when an instance of the actor class is created, which happens at every restart.
 
-###Restart Hooks
+### Restart Hooks
 All actors are supervised, i.e. linked to another actor with a fault handling strategy. Actors may be restarted in case an exception is thrown while processing a message (see Supervision and Monitoring). This restart involves the hooks mentioned above:
 
 The old actor is informed by calling preRestart with the exception which caused the restart and the message which triggered that exception; the latter may be None if the restart was not caused by processing a message, e.g. when a supervisor does not trap the exception and is restarted in turn by its supervisor, or if an actor is restarted due to a sibling’s failure. If the message is available, then that message’s sender is also accessible in the usual way (i.e. by calling getSender()).
@@ -284,10 +284,10 @@ An actor restart replaces only the actual actor object; the contents of the mail
 >**Warning**<br/>
 Be aware that the ordering of failure notifications relative to user messages is not deterministic. In particular, a parent might restart its child before it has processed the last messages sent by the child before the failure. See Discussion: Message Ordering for details.
 
-###Stop Hook
+### Stop Hook
 After stopping an actor, its postStop hook is called, which may be used e.g. for deregistering this actor from other services. This hook is guaranteed to run after message queuing has been disabled for this actor, i.e. messages sent to a stopped actor will be redirected to the deadLetters of the ActorSystem.
 
-##Identifying Actors via Actor Selection
+## Identifying Actors via Actor Selection
 As described in Actor References, Paths and Addresses, each actor has a unique logical path, which is obtained by following the chain of actors from child to parent until reaching the root of the actor system, and it has a physical path, which may differ if the supervision chain includes any remote supervisors. These paths are used by the system to look up actors, e.g. when a remote message is received and the recipient is searched, but they are also useful more directly: actors may look up other actors by specifying absolute or relative paths—logical or physical—and receive back an ActorSelection with the result:
 
 ```csharp
@@ -363,7 +363,7 @@ An example demonstrating remote actor look-up is given in Remoting Sample.
 >**Note**<br/>
 actorFor is deprecated in favor of actorSelection because actor references acquired with actorFor behave differently for local and remote actors. In the case of a local actor reference, the named actor needs to exist before the lookup, or else the acquired reference will be an EmptyLocalActorRef. This will be true even if an actor with that exact path is created after acquiring the actor reference. For remote actor references acquired with actorFor the behaviour is different and sending messages to such a reference will under the hood look up the actor by path on the remote system for every message send.
 
-##Messages and immutability
+## Messages and immutability
 **IMPORTANT:** Messages can be any kind of object but have to be immutable. Akka can’t enforce immutability (yet) so this has to be by convention.
 
 Here is an example of an immutable message:
@@ -386,7 +386,7 @@ public class ImmutableMessage {
   }
 }
 ```
-##Send messages
+## Send messages
 Messages are sent to an Actor through one of the following methods.
 
 tell means “fire-and-forget”, e.g. send a message asynchronously and return immediately.
@@ -398,7 +398,7 @@ There are performance implications of using ask since something needs to keep tr
 
 In all these methods you have the option of passing along your own ActorRef. Make it a practice of doing so because it will allow the receiver actors to be able to respond to your message, since the sender reference is sent along with the message.
 
-###Tell: Fire-forget
+### Tell: Fire-forget
 This is the preferred way of sending messages. No blocking waiting for a message. This gives the best concurrency and scalability characteristics.
 ```csharp
 // don’t forget to think about who is the sender (2nd argument)
@@ -406,7 +406,7 @@ target.tell(message, getSelf());
 ```
 The sender reference is passed along with the message and available within the receiving actor via its getSender method while processing this message. Inside of an actor it is usually getSelf who shall be the sender, but there can be cases where replies shall be routed to some other actor—e.g. the parent—in which the second argument to tell would be a different one. Outside of an actor and if no reply is needed the second argument can be null; if a reply is needed outside of an actor you can use the ask-pattern described next..
 
-###Ask: Send-And-Receive-Future
+### Ask: Send-And-Receive-Future
 The ask pattern involves actors as well as futures, hence it is offered as a use pattern rather than a method on ActorRef:
 ```csharp
 import static akka.pattern.Patterns.ask;
@@ -463,12 +463,12 @@ The onComplete, onSuccess, or onFailure methods of the Future can be used to reg
 >**Warning**<br/>
 When using future callbacks, inside actors you need to carefully avoid closing over the containing actor’s reference, i.e. do not call methods or access mutable state on the enclosing actor from within the callback. This would break the actor encapsulation and may introduce synchronization bugs and race conditions because the callback will be scheduled concurrently to the enclosing actor. Unfortunately there is not yet a way to detect these illegal accesses at compile time. See also: Actors and shared mutable state
 
-###Forward message
+### Forward message
 You can forward a message from one actor to another. This means that the original sender address/reference is maintained even though the message is going through a 'mediator'. This can be useful when writing actors that work as routers, load-balancers, replicators etc. You need to pass along your context variable as well.
 ```csharp
 target.forward(result, getContext());
 ```
-##Receive messages
+## Receive messages
 When an actor receives a message it is passed into the onReceive method, this is an abstract method on the UntypedActor base class that needs to be defined.
 
 Here is an example:
@@ -491,7 +491,7 @@ public class MyUntypedActor extends UntypedActor {
 ```
 An alternative to using if-instanceof checks is to use Apache Commons MethodUtils to invoke a named method whose parameter type matches the message type.
 
-##Reply to messages
+## Reply to messages
 If you want to have a handle for replying to a message, you can use getSender(), which gives you an ActorRef. You can reply by sending to that ActorRef with getSender().tell(replyMsg, getSelf()). You can also store the ActorRef for replying later, or passing on to other actors. If there is no sender (a message was sent without an actor or future context) then the sender defaults to a 'dead-letter' actor ref.
 ```csharp
 @Override
@@ -503,7 +503,7 @@ public void onReceive(Object msg) {
   getSender().tell(result, getSelf());
 }
 ```
-##Receive timeout
+## Receive timeout
 The UntypedActorContext setReceiveTimeout defines the inactivity timeout after which the sending of a ReceiveTimeout message is triggered. When specified, the receive function should be able to handle an akka.actor.ReceiveTimeout message. 1 millisecond is the minimum supported timeout.
 
 Please note that the receive timeout might fire and enqueue the ReceiveTimeout message right after another message was enqueued; hence it is not guaranteed that upon reception of the receive timeout there must have been an idle period beforehand as configured via this method.
@@ -535,7 +535,7 @@ public class MyReceiveTimeoutUntypedActor extends UntypedActor {
   }
 }
 ```
-##Stopping actors
+## Stopping actors
 Actors are stopped by invoking the stop method of a ActorRefFactory, i.e. ActorContext or ActorSystem. Typically the context is used for stopping child actors and the system for stopping top level actors. The actual termination of the actor is performed asynchronously, i.e. stop may return before the actor is stopped.
 
 Processing of the current message, if any, will continue before the actor is stopped, but additional messages in the mailbox will not be processed. By default these messages are sent to the deadLetters of the ActorSystem, but that depends on the mailbox implementation.
@@ -554,14 +554,14 @@ public void postStop() {
 >**Note**<br/>
 Since stopping an actor is asynchronous, you cannot immediately reuse the name of the child you just stopped; this will result in an InvalidActorNameException. Instead, watch the terminating actor and create its replacement in response to the Terminated message which will eventually arrive.
 
-###PoisonPill
+### PoisonPill
 You can also send an actor the akka.actor.PoisonPill message, which will stop the actor when the message is processed. PoisonPill is enqueued as ordinary messages and will be handled after messages that were already queued in the mailbox.
 
 Use it like this:
 ```csharp
 myActor.Tell(Akka.Actor.PoisonPill.Instance, Sender);
 ```
-###Graceful Stop
+### Graceful Stop
 gracefulStop is useful if you need to wait for termination or compose ordered termination of several actors:
 ```csharp
 import static akka.pattern.Patterns.gracefulStop;
@@ -612,8 +612,8 @@ In the above example a custom Manager.SHUTDOWN message is sent to the target act
 >**Warning**<br/>
 Keep in mind that an actor stopping and its name being deregistered are separate events which happen asynchronously from each other. Therefore it may be that you will find the name still in use after gracefulStop() returned. In order to guarantee proper deregistration, only reuse names from within a supervisor you control and only in response to a Terminated message, i.e. not for top-level actors.
 
-##HotSwap
-###Upgrade
+## HotSwap
+### Upgrade
 Akka supports hotswapping the Actor’s message loop (e.g. its implementation) at runtime. Use the getContext().become method from within the Actor. The hotswapped code is kept in a Stack which can be pushed (replacing or adding at the top) and popped.
 
 >**Warning**<br/>
@@ -704,7 +704,7 @@ public class UntypedActorSwapper {
  
 }
 ```
-##Stash
+## Stash
 The UntypedActorWithStash class enables an actor to temporarily stash away messages that can not or should not be handled using the actor's current behavior. Upon changing the actor's message handler, i.e., right before invoking getContext().become() or getContext().unbecome(), all stashed messages can be "unstashed", thereby prepending them to the actor's mailbox. This way, the stashed messages can be processed in the same order as they have been received originally. An actor that extends UntypedActorWithStash will automatically get a deque-based mailbox.
 
 >**Note**<br/>
@@ -746,7 +746,7 @@ Note that the stash is part of the ephemeral actor state, unlike the mailbox. Th
 >**Note**<br/>
 If you want to enforce that your actor can only work with an unbounded stash, then you should use the UntypedActorWithUnboundedStash class instead.
 
-##Killing an Actor
+## Killing an Actor
 You can kill an actor by sending a Kill message. This will cause the actor to throw a ActorKilledException, triggering a failure. The actor will suspend operation and its supervisor will be asked how to handle the failure, which may mean resuming the actor, restarting it or terminating it completely. See What Supervision Means for more information.
 
 Use `Kill` like this:
@@ -754,27 +754,27 @@ Use `Kill` like this:
 ```csharp
 victim.Tell(Akka.Actor.Kill.Instance, ActorRef.NoSender);
 ```
-##Actors and exceptions
+## Actors and exceptions
 It can happen that while a message is being processed by an actor, that some kind of exception is thrown, e.g. a database exception.
 
-###What happens to the Message
+### What happens to the Message
 If an exception is thrown while a message is being processed (i.e. taken out of its mailbox and handed over to the current behavior), then this message will be lost. It is important to understand that it is not put back on the mailbox. So if you want to retry processing of a message, you need to deal with it yourself by catching the exception and retry your flow. Make sure that you put a bound on the number of retries since you don't want a system to livelock (so consuming a lot of cpu cycles without making progress). Another possibility would be to have a look at the PeekMailbox pattern.
 
-###What happens to the mailbox
+### What happens to the mailbox
 If an exception is thrown while a message is being processed, nothing happens to the mailbox. If the actor is restarted, the same mailbox will be there. So all messages on that mailbox will be there as well.
 
-###What happens to the actor
+### What happens to the actor
 If code within an actor throws an exception, that actor is suspended and the supervision process is started (see Supervision and Monitoring). Depending on the supervisor’s decision the actor is resumed (as if nothing happened), restarted (wiping out its internal state and starting from scratch) or terminated.
 
-##Initialization patterns
+## Initialization patterns
 The rich lifecycle hooks of Actors provide a useful toolkit to implement various initialization patterns. During the lifetime of an ActorRef, an actor can potentially go through several restarts, where the old instance is replaced by a fresh one, invisibly to the outside observer who only sees the ActorRef.
 
 One may think about the new instances as "incarnations". Initialization might be necessary for every incarnation of an actor, but sometimes one needs initialization to happen only at the birth of the first instance when the ActorRef is created. The following sections provide patterns for different initialization needs.
 
-###Initialization via constructor
+### Initialization via constructor
 Using the constructor for initialization has various benefits. First of all, it makes it possible to use val fields to store any state that does not change during the life of the actor instance, making the implementation of the actor more robust. The constructor is invoked for every incarnation of the actor, therefore the internals of the actor can always assume that proper initialization happened. This is also the drawback of this approach, as there are cases when one would like to avoid reinitializing internals on restart. For example, it is often useful to preserve child actors across restarts. The following section provides a pattern for this case.
 
-###Initialization via preStart
+### Initialization via preStart
 The method preStart() of an actor is only called once directly during the initialization of the first instance, that is, at creation of its ActorRef. In the case of restarts, preStart() is called from postRestart(), therefore if not overridden, preStart() is called on every incarnation. However, overriding postRestart() one can disable this behavior, and ensure that there is only one call to preStart().
 
 One useful usage of this pattern is to disable creation of new ActorRefs for children during restarts. This can be achieved by overriding preRestart():
@@ -804,7 +804,7 @@ Please note, that the child actors are still restarted, but no new ActorRef is c
 
 For more information see What Restarting Means.
 
-###Initialization via message passing
+### Initialization via message passing
 There are cases when it is impossible to pass all the information needed for actor initialization in the constructor, for example in the presence of circular dependencies. In this case the actor should listen for an initialization message, and use become() or a finite state-machine state transition to encode the initialized and uninitialized states of the actor.
 ```csharp
 private String initializeMe = null;
