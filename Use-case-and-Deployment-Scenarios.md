@@ -1,6 +1,6 @@
-##Host your `ActorSystem` using:
+## Host your `ActorSystem` using:
 
-###Console Application
+### Console Application
 
 ```csharp
 namespace Foo.Bar
@@ -26,6 +26,6 @@ namespace Foo.Bar
 }
 ```
 
-###Windows Service
+### Windows Service
 
-###Asp.NET
+### Asp.NET
