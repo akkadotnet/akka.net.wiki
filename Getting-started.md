@@ -11,14 +11,11 @@ public class Greet
 }
 
 //Create the actor class
-public class GreetingActor : UntypedActor
+public class GreetingActor : ReceiveActor
 {
-    protected override void OnReceive(object message)
-    {        
-        message
-            .Match()
-            //this can be done with "if (message is Greet)" if you prefer
-            .With<Greet>(m => Console.WriteLine("Hello {0}", m.Who));
+    public GreetingActor()
+    {
+        Receive<Greet>(greet => Console.WriteLine("Hello {0}", greet.Who));
     }
 }
 ```
