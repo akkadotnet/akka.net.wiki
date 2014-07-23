@@ -9,14 +9,14 @@
 - General
 
 	- [Terminology, Concepts](Terminology)
-	- [[Actor Systems]]
+	- [Actor Systems](Actor Systems)
 	- [What is an Actor?](Actors)
 	- [Supervision and Monitoring](Supervision)
 	- [Actor References, Paths and Addresses](Addressing)
 	- [Location Transparency](Remoting)
 	- Akka and the Java Memory Model
-	- [[Message Delivery Reliability]]
-	- [[Configuration]]
+	- [Message Delivery Reliability](Message Delivery Reliability)
+	- [Configuration](Configuration)
 - Actors
 
 	- [[Actors]]
