@@ -11,8 +11,19 @@ public class Greet
     public string Who { get;private set; }
 }
 ```
+#### Define your actor using the `ReceiveActor` API
+```csharp
+//Create the actor class
+public class GreetingActor : ReceiveActor
+{
+    public GreetingActor()
+    {
+        Receive<Greet>(greet => Console.WriteLine("Hello {0}", greet.Who));
+    }
+}
+```
 
-####Define your actor using the `UntypedActor` API
+#### ..or using the `UntypedActor` API
 ```csharp
 //Create the actor class
 public class GreetingActor : UntypedActor
@@ -26,7 +37,7 @@ public class GreetingActor : UntypedActor
     }
 }
 ```
-####..or using the `TypedActor` API
+#### ..or using the `TypedActor` API
 ```csharp
 public class GreetingActor : TypedActor , IHandle<Greet>
 {
