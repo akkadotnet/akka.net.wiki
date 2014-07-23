@@ -10,3 +10,13 @@
   - TODO.. Anyone got a complete list for this?
 - 4 spaces for indentation
 - No protected fields. Create a private field and a protected property instead.
+
+## Tests
+
+- Name your tests using `DisplayName=`
+
+e.g.
+
+```csharp
+[Fact(DisplayName="If a parent receives a Terminated event for a child actor, the parent should no longer supervise it")]`
+```
