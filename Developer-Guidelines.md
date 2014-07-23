@@ -20,5 +20,7 @@ e.g.
 ```csharp
 [Fact(DisplayName=
 @"If a parent receives a Terminated event for a child actor, 
-the parent should no longer supervise it")]`
+the parent should no longer supervise it")]
+public void ClearChildUponTerminated()
+{
 ```
