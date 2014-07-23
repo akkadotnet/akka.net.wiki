@@ -18,5 +18,7 @@
 e.g.
 
 ```csharp
-[Fact(DisplayName="If a parent receives a Terminated event for a child actor, the parent should no longer supervise it")]`
+[Fact(DisplayName=
+@"If a parent receives a Terminated event for a child actor, 
+the parent should no longer supervise it")]`
 ```
