@@ -23,20 +23,6 @@ public class GreetingActor : ReceiveActor
 }
 ```
 
-#### ..or using the `UntypedActor` API
-```csharp
-//Create the actor class
-public class GreetingActor : UntypedActor
-{
-    protected override void OnReceive(object message)
-    {        
-        message
-            .Match()
-            //this can be done with "if (message is Greet)" if you prefer
-            .With<Greet>(m => Console.WriteLine("Hello {0}!", m.Who));
-    }
-}
-```
 #### ..or using the `TypedActor` API
 ```csharp
 public class GreetingActor : TypedActor , IHandle<Greet>
