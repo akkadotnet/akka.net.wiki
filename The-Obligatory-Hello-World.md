@@ -35,7 +35,7 @@ public class GreetingActor : TypedActor , IHandle<Greet>
 ```
 
 
-####Usage:
+#### Usage:
 ```csharp
 //create a new actor system (a container for your actors)
 var system = ActorSystem.Create("MySystem");
