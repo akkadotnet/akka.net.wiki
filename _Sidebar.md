@@ -2,7 +2,7 @@
 
 	- [What is Akka?](What is Akka)
 	- [Why Akka?](Why Akka)
-	- [Getting Started](Getting Started)
+	- [Getting Started](Getting started)
 	- [The Obligatory Hello World](The Obligatory Hello World)
 	- [Use-case and Deployment Scenarios](Use-case and Deployment Scenarios)
 	- [Examples of use-cases for Akka](Examples of use-cases for Akka)
