@@ -7,7 +7,7 @@ The API of Akka’s Actors is similar to Scala Actors which has borrowed some of
 Since Akka enforces parental supervision every actor is supervised and (potentially) the supervisor of its children, it is advisable that you familiarize yourself with Actor Systems and Supervision and Monitoring and it may also help to read Actor References, Paths and Addresses.
 
 ### Defining an Actor class
-Actors in Java are implemented by extending the UntypedActor class and implementing the onReceive method. This method takes the message as a parameter.
+Actors in C# are implemented by extending the `ReceiveActor` class and configuring what messages to receive using the `Receive<TMessage>`.
 
 Here is an example:
 ```csharp
@@ -15,20 +15,16 @@ using Akka.Actor.UntypedActor;
 using Akka.Event.Logging;
 using Akka.Event.LoggingAdapter;
  
-public class MyUntypedActor : UntypedActor 
+public class MyActor: ReceiveActor
 {
   LoggingAdapter log = Logging.GetLogger(Context);
  
-  public override void OnReceive(object message)
+  public MyActor()
   {
-    if (message is String) {
+    Receive<string>(message => {
       log.Info("Received String message: {0}", message);
       Sender.Tell(message);
-    } 
-    else
-    {
-      Unhandled(message);
-    }
+    });  
   }
 }
 ```
