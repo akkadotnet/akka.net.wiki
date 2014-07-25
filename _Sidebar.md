@@ -36,6 +36,7 @@
 - [[Routing]]
 - [[Actor lifecycle]]
 - [[Dependency injection]]
+- [[Stash]]
 - Persistence (Not ported to Akka.NET yet)
 - Testing Actor Systems
 
