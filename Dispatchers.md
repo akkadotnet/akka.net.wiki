@@ -81,7 +81,7 @@ ActorRef myActor =
 ```
 
 >**Note**<br/>
->The dispatcher you specify in withDispatcher and the dispatcher property in the deployment configuration is in fact a path into your configuration. So in this example it's a top-level section, but you could for instance put it as a sub-section, where you'd use periods to denote sub-sections, like this: "foo.bar.my-dispatcher"
+>The dispatcher you specify in `WithDispatcher` and the dispatcher property in the deployment configuration is in fact a path into your configuration. So in this example it's a top-level section, but you could for instance put it as a sub-section, where you'd use periods to denote sub-sections, like this: "foo.bar.my-dispatcher"
 
 ##Types of dispatchers
 There are 4 different types of message dispatchers:
@@ -91,16 +91,12 @@ There are 4 different types of message dispatchers:
   * Sharability: Unlimited
   * Mailboxes: Any, creates one per Actor
   * Use cases: Default dispatcher, Bulkheading
-  * Driven by: java.util.concurrent.ExecutorService
-specify using "executor" using "fork-join-executor", "thread-pool-executor" or the FQCN of an akka.dispatcher.ExecutorServiceConfigurator
 
 * PinnedDispatcher
   * This dispatcher dedicates a unique thread for each actor using it; i.e. each actor will have its own thread pool with only one thread in the pool.
   * Sharability: None
   * Mailboxes: Any, creates one per Actor
   * Use cases: Bulkheading
-  * Driven by: Any `Akka.Dispatch.ThreadPoolExecutorConfigurator`
-by default a "thread-pool-executor"
 
 * CallingThreadDispatcher
   * This dispatcher runs invocations on the current thread only. This dispatcher does not create any new threads, but it can be used from different threads concurrently for the same actor. See CallingThreadDispatcher for details and restrictions.
@@ -109,11 +105,10 @@ by default a "thread-pool-executor"
   * Use cases: Testing
   * Driven by: The calling thread (duh)
 
-###More dispatcher configuration examples
+### More dispatcher configuration examples
 Configuring a `PinnedDispatcher`:
 ```
 my-pinned-dispatcher {
-  executor = "thread-pool-executor"
   type = PinnedDispatcher
 }
 ```
