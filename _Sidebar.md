@@ -26,7 +26,7 @@
 #### Actors
 
 - [[Actors]]
-- [[Untyped Actors]]
+- [[C# Actors]]
 - Typed Actors
 - Fault Tolerance
 - [[Dispatchers]]
