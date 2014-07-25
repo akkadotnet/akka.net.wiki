@@ -8,7 +8,7 @@ Props is a configuration class to specify options for the creation of actors, th
 ```
 
 >**Warning**<br/>
-In the second line, using `new` do note that the arguments passed in will be evaluated *once*, when the `Props` are created. 
+In the second line, using `new`; Do note that the arguments passed in will be evaluated *once*, when the `Props` are created. 
 This is because the arguments can be passed to remote systems for [remote deployment](Remote deploy).
 The behavior is somewhat odd since a lambda containing a `new` statement generally evaluate the entire expression every time it is invoked.
 
