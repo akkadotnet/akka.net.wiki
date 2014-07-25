@@ -30,10 +30,10 @@ public class MyActor: ReceiveActor
 ### Props
 Props is a configuration class to specify options for the creation of actors, think of it as an immutable and thus freely shareable recipe for creating an actor including associated deployment information (e.g. which dispatcher to use, see more below). Here are some examples of how to create a Props instance.
 ```csharp
-  Props props1 = Props.Create(typeof(MyUntypedActor));
+  Props props1 = Props.Create(typeof(MyActor));
   Props props2 = Props.Create(() => new MyActor(..), "...");
+  Props props3 = Props.Create<MyActor>();
 ```
-The second line shows how to pass constructor arguments to the Actor being created. The presence of a matching constructor is verified during construction of the Props object, resulting in an IllegalArgumentEception if no or multiple matching constructors are found.
 
 >**Note**<br/>
 In order for mailbox requirements—like using a deque-based mailbox for actors using the stash—to be picked up, the actor type needs to be known before creating it, which is what the Creator type argument allows. Therefore make sure to use the specific type for your actors wherever possible.
@@ -73,10 +73,12 @@ public class DemoActor extends UntypedActor {
   
 }
  
-  system.actorOf(DemoActor.props(42), "demo");
-Creating Actors with Props
+system.actorOf(DemoActor.props(42), "demo");
+```
+## Creating Actors with Props
 Actors are created by passing a Props instance into the actorOf factory method which is available on ActorSystem and ActorContext.
 
+```csharp
 import akka.actor.ActorRef;
 import akka.actor.ActorSystem;
 // ActorSystem is a heavy object: create only one per application
