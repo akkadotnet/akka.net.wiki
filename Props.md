@@ -15,7 +15,7 @@ The behavior is somewhat odd since a lambda containing a `new` statement general
 ### Recommended Practices
 It is a good idea to provide static factory methods on the UntypedActor which help keeping the creation of suitable Props as close to the actor definition as possible. This also allows usage of the Creator-based methods which statically verify that the used constructor actually exists instead relying only on a runtime check.
 ```csharp
-public class DemoActor extends UntypedActor {
+public class DemoActor : ReceiveActor {
   
   /**
    * Create Props for an actor of this type.
@@ -23,31 +23,22 @@ public class DemoActor extends UntypedActor {
    * @return a Props for creating this actor, which can then be further configured
    *         (e.g. calling `.withDispatcher()` on it)
    */
-  public static Props props(final int magicNumber) {
-    return Props.create(new Creator<DemoActor>() {
-      private static final long serialVersionUID = 1L;
- 
-      @Override
-      public DemoActor create() throws Exception {
-        return new DemoActor(magicNumber);
-      }
-    });
+  public static Props Props(int magicNumber) 
+  {
+    return Props.Create(() => new DemoActor(magicNumber));
   }
   
-  final int magicNumber;
+  private int magicNumber;
  
-  public DemoActor(int magicNumber) {
+  public DemoActor(int magicNumber) 
+  {
     this.magicNumber = magicNumber;
+    ...some receive declarations here
+    //Receive<string>(str => ..);
   }
-  
-  @Override
-  public void onReceive(Object msg) {
-    // some behavior here
-  }
-  
 }
  
-system.actorOf(DemoActor.props(42), "demo");
+system.ActorOf(DemoActor.Props(42), "demo");
 ```
 ### Creating Actors with Props
 Actors are created by passing a Props instance into the actorOf factory method which is available on ActorSystem and ActorContext.
