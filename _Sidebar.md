@@ -29,11 +29,11 @@
 - [[C# Actors]]
 - [[F# Actors]]
 - Typed Actors
+- [Finite State Machines](FSM)
 - Fault Tolerance
 - [[Dispatchers]]
-- Mailboxes
+- [[Mailboxes]]
 - [[Routing]]
-- [Building Finite State Machine Actors](FSM)
 - Persistence (Not ported to Akka.NET yet)
 - Testing Actor Systems
 
