@@ -7,8 +7,10 @@ Props is a configuration class to specify options for the creation of actors, th
   Props props3 = Props.Create<MyActor>();
 ```
 
->**Note**<br/>
-In order for mailbox requirements—like using a deque-based mailbox for actors using the stash—to be picked up, the actor type needs to be known before creating it, which is what the Creator type argument allows. Therefore make sure to use the specific type for your actors wherever possible.
+>**Warning**<br/>
+In the second line, using `new` do note that the arguments passed in will be evaluated *once*, when the `Props` are created. 
+This is because the arguments can be passed to remote systems for [remote deployment](Remote deploy).
+The behavior is somewhat odd since a lambda containing a `new` statement generally evaluate the entire expression every time it is invoked.
 
 ### Recommended Practices
 It is a good idea to provide static factory methods on the UntypedActor which help keeping the creation of suitable Props as close to the actor definition as possible. This also allows usage of the Creator-based methods which statically verify that the used constructor actually exists instead relying only on a runtime check.
