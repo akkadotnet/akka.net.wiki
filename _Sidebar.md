@@ -35,6 +35,7 @@
 - [[Mailboxes]]
 - [[Routing]]
 - [[Actor lifecycle]]
+- [[Props]]
 - [[Dependency injection]]
 - [[Stash]]
 - Persistence (Not ported to Akka.NET yet)
