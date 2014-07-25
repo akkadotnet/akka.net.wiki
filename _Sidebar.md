@@ -34,6 +34,7 @@
 - [[Dispatchers]]
 - [[Mailboxes]]
 - [[Routing]]
+- [[Actor lifecycle]]
 - Persistence (Not ported to Akka.NET yet)
 - Testing Actor Systems
 
