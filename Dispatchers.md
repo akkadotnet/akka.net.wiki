@@ -60,7 +60,7 @@ my-thread-pool-dispatcher {
 For more options, see the `default-dispatcher` section of the Configuration.
 
 Then you create the actor as usual and define the dispatcher in the deployment configuration.
-```chsarp
+```csharp
 ActorRef myActor =
   system.ActorOf(Props.Create(typeof(MyUntypedActor)),
     "myactor");
