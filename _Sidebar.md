@@ -35,6 +35,7 @@
 - [[Mailboxes]]
 - [[Routing]]
 - [[Actor lifecycle]]
+- [[Dependency injection]]
 - Persistence (Not ported to Akka.NET yet)
 - Testing Actor Systems
 
