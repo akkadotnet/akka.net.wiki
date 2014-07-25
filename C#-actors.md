@@ -75,7 +75,7 @@ public class DemoActor extends UntypedActor {
  
 system.actorOf(DemoActor.props(42), "demo");
 ```
-## Creating Actors with Props
+### Creating Actors with Props
 Actors are created by passing a Props instance into the actorOf factory method which is available on ActorSystem and ActorContext.
 
 ```csharp
