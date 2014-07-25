@@ -39,8 +39,9 @@ try {
 } catch (java.util.concurrent.TimeoutException e) {
   // timeout
 }
+```
 The send method wraps a normal tell and supplies the internal actor’s reference as the sender. This allows the reply to be received on the last line. Watching an actor is quite simple as well:
-
+```csharp
 final Inbox inbox = Inbox.create(system);
 inbox.watch(target);
 target.tell(PoisonPill.getInstance(), ActorRef.noSender());
