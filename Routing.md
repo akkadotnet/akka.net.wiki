@@ -28,17 +28,17 @@ Different routing strategies can be used, according to your application's needs.
 > In general, any message sent to a router will be sent onwards to its routees, but there is one exception.<br/>
 > The special `Broadcast` Messages will send to all of a router's routees
 
-##Routing strategies
+## Routing strategies
 
-###Broadcast
+### Broadcast
 The broadcast router will as the name implies, broadcast any message to all of its routees.
 
-[[/images/BroadcastRouter.png|height=200px]]
+![Broadcast Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/BroadcastRouter.png)
 
-###RoundRobin
+### RoundRobin
 A Router that uses round-robin to select a connection. For concurrent calls, round robin is just a best effort. 
 
-[[/images/RoundRobinRouter.png|height=200px]]
+![Broadcast Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/RoundRobinRouter.png)
 
 ###ConsistentHash
 A Router that uses consistent hashing to select a connection based on the sent message.
