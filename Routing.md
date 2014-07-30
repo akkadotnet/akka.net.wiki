@@ -84,7 +84,7 @@ A Router that tries to send to the non-suspended routee with fewest messages in 
 * Pick routee with fewest pending messages in mailbox
 * Pick any remote routee, remote actors are consider lowest priority, since their mailbox size is unknown
 
-![SmallestMailbox Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/SmallestMailboxRouter.png)
+![SmallestMailbox Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/SmallestMailbox.png)
 
 ## Pools vs. Groups
 ### Pools
