@@ -11,8 +11,11 @@ public class MyActor : ReceiveActor
 {
     public MyActor()
     {
+          //trigger a receive timeout after 3 seconds of message silence.
           SetReceiveTimeout(Timespan.FromSeconds(3));
+          //your own message handlers
           Receive<MyMessage>(message => Console.WriteLine("I am working.."));
+          //do something with the timeout message
           Receive<ReceiveTimeout>(timeout => Console.WriteLine("I have timed out"));
     }
 }
