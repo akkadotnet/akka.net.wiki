@@ -12,8 +12,8 @@ public class MyActor : ReceiveActor
     public MyActor()
     {
           SetReceiveTimeout(Timespan.FromSeconds(3));
-          Receive<MyMessage>(message => ...);
-          Receive<ReceiveTimeout>(timeout => ... actor is idle... );
+          Receive<MyMessage>(message => Console.WriteLine("I am working.."));
+          Receive<ReceiveTimeout>(timeout => Console.WriteLine("I have timed out"));
     }
 }
 ```
