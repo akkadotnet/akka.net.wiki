@@ -1,4 +1,4 @@
-##TL;DR RoundRobin Group router example
+## TL;DR RoundRobin Group router example
 
 ```csharp
 var system = ActorSystem.Create("MySystem");
@@ -19,7 +19,7 @@ for (int i = 0; i < 20; i++)
    router.Tell(i);
 }
 ```
-#Routers
+# Routers
 Messages can be sent via a router to efficiently route them to destination actors, known as its routees. A Router can be used inside or outside of an actor, and you can manage the routees yourselves or use a self contained router actor with configuration capabilities.
 
 Different routing strategies can be used, according to your application's needs. Akka comes with several useful routing strategies right out of the box. But, as you will see in this chapter, it is also possible to create your own.
@@ -28,19 +28,19 @@ Different routing strategies can be used, according to your application's needs.
 > In general, any message sent to a router will be sent onwards to its routees, but there is one exception.<br/>
 > The special `Broadcast` Messages will send to all of a router's routees
 
-##Routing strategies
+## Routing strategies
 
-###Broadcast
+### Broadcast
 The broadcast router will as the name implies, broadcast any message to all of its routees.
 
-[[/images/BroadcastRouter.png|height=200px]]
+![Broadcast Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/BroadcastRouter.png)
 
-###RoundRobin
+### RoundRobin
 A Router that uses round-robin to select a connection. For concurrent calls, round robin is just a best effort. 
 
-[[/images/RoundRobinRouter.png|height=200px]]
+![Round Robin Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/RoundRobinRouter.png)
 
-###ConsistentHash
+### ConsistentHash
 A Router that uses consistent hashing to select a connection based on the sent message.
 
 There is 3 ways to define what data to use for the consistent hash key.
@@ -51,31 +51,32 @@ There is 3 ways to define what data to use for the consistent hash key.
 
 These ways to define the consistent hash key can be use together and at the same time for one router. The hashMapping is tried first.
 
-[[/images/ConsistentHashRouter.png|height=200px]]
+![ConsistentHash Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/ConsistentHashRouter.png)
 
-####Usecase
+
+#### Usecase
 `ConsistentHash` can be very useful when dealing with **"Commands"** in the sense of **CQRS** or **Domain Driven Design**.
 For example, let's assume we have the following incoming sequence of **"Customer Commands"**:
 
-[[/images/ConsistentHash1.png|width=500px]]
+![ConsistentHash Router example](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/ConsistentHash1.png)
 
 In this case we might want to group all messages based on **"Customer ID"** (ID in the diagram).
 By using a `ConsistentHash` router we can now process multiple commands in parallel for different Customers, while still processing messages for each specific Customer in ordered sequence, and thus preventing us from getting race conditions with ourselves when applying each command on each customer entity.
 
-[[/images/ConsistentHash2.png]]
+![ConsistentHash Router example](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/ConsistentHash2.png)
 
-###ScatterGatherFirstCompleted
+### ScatterGatherFirstCompleted
 Simple router that broadcasts the message to all routees, and replies with the first response. 
 You have to defin the 'within: Duration' parameter (f.e: within = 10 seconds). 
 
-[[/images/ScatterGatherFirstCompletedRouter.png|height=200px]]
+![ScatterGatherFirstCompleted Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/ScatterGatherFirstCompletedRouter.png)
 
-###Random
+### Random
 A Router that randomly selects one of the target connections to send a message to.
 
 [No image yet]
 
-###SmallestMailbox
+### SmallestMailbox
 A Router that tries to send to the non-suspended routee with fewest messages in mailbox. The selection is done in this order:
 
 * Pick any idle routee (not processing message) with empty mailbox
@@ -83,23 +84,23 @@ A Router that tries to send to the non-suspended routee with fewest messages in 
 * Pick routee with fewest pending messages in mailbox
 * Pick any remote routee, remote actors are consider lowest priority, since their mailbox size is unknown
 
-[[/images/SmallestMailbox.png|width=400px]]
+![SmallestMailbox Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/SmallestMailboxRouter.png)
 
-##Pools vs. Groups
-###Pools
+## Pools vs. Groups
+### Pools
 Router "Pools" are routers that create their own worker actors, that is; you provide a `nrOfInstances` to the router and the router will handle routee creation by itself.
 
-###Groups
+### Groups
 Sometimes, rather than having the router actor create its routees, it is desirable to create routees separately and provide them to the router for its use. You can do this by passing an paths of the routees to the router's configuration. Messages will be sent with `ActorSelection` to these paths.
 
-##How Routing is Designed within Akka.NET
+## How Routing is Designed within Akka.NET
 On the surface routers look like normal actors, but they are actually implemented differently. Routers are designed to be extremely efficient at receiving messages and passing them quickly on to routees.
 
 A normal actor can be used for routing messages, but an actor's single-threaded processing can become a bottleneck. Routers can achieve much higher throughput with an optimization to the usual message-processing pipeline that allows concurrent routing. This is achieved by embedding routers' routing logic directly in their ActorRef rather than in the router actor. Messages sent to a router's ActorRef can be immediately routed to the routee, bypassing the single-threaded router actor entirely.
 
 The cost to this is, of course, that the internals of routing code are more complicated than if routers were implemented with normal actors. Fortunately all of this complexity is invisible to consumers of the routing API. However, it is something to be aware of when implementing your own routers.
 
-##Supervision
+## Supervision
 Routees that are created by a pool router will be created as the router's children. The router is therefore also the children's supervisor.
 
 The supervision strategy of the router actor can be configured with the supervisorStrategy property of the Pool. If no configuration is provided, routers default to a strategy of “always escalate”. This means that errors are passed up to the router's supervisor for handling. The router's supervisor will decide what to do about any errors.
