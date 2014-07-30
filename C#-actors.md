@@ -9,9 +9,9 @@ Actors in C# are implemented by extending the `ReceiveActor` class and configuri
 
 Here is an example:
 ```csharp
-using Akka.Actor.UntypedActor;
-using Akka.Event.Logging;
-using Akka.Event.LoggingAdapter;
+using Akka;
+using Akka.Actor;
+using Akka.Event;
  
 public class MyActor: ReceiveActor
 {
