@@ -4,21 +4,29 @@ There is a great discussion on use-cases for Akka with some good write-ups by pr
 
 ## Here are some of the areas where Akka is being deployed into production
 
-### Transaction processing (Online Gaming, Finance/Banking, Trading, Statistics, Betting, Social Media, Telecom)
+#### Transaction processing (Online Gaming, Finance/Banking, Trading, Statistics, Betting, Social Media, Telecom)
 Scale up, scale out, fault-tolerance / HA
-### Service backend (any industry, any app)
+
+#### Service backend (any industry, any app)
 Service REST, SOAP, Cometd, WebSockets etc Act as message hub / integration layer Scale up, scale out, fault-tolerance / HA
-### Concurrency/parallelism (any app)
-Correct Simple to work with and understand Just add the jars to your existing JVM project (use Scala, Java, Groovy or JRuby)
-### Simulation
+
+#### Concurrency/parallelism (any app)
+Correct Simple to work with and understand Just add the assemblies to your existing .NET project
+
+#### Simulation
 Master/Worker, Compute Grid, MapReduce etc.
-### Batch processing (any industry)
+
+#### Batch processing (any industry)
 Camel integration to hook up with batch data sources Actors divide and conquer the batch workloads
-### Communications Hub (Telecom, Web media, Mobile media)
+
+#### Communications Hub (Telecom, Web media, Mobile media)
 Scale up, scale out, fault-tolerance / HA
-### Gaming and Betting (MOM, online gaming, betting)
+
+#### Gaming and Betting (MOM, online gaming, betting)
 Scale up, scale out, fault-tolerance / HA
-### Business Intelligence/Data Mining/general purpose crunching
+
+#### Business Intelligence/Data Mining/general purpose crunching
 Scale up, scale out, fault-tolerance / HA
-### Complex Event Stream Processing
-Scale up, scale out, fault-tolerance / HA
+
+#### Complex Event Stream Processing
+Scale up, scale out, fault-tolerance / HA## Heading ##
