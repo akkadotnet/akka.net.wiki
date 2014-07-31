@@ -17,7 +17,6 @@
 - [Supervision and Monitoring](Supervision)
 - [Actor References, Paths and Addresses](Addressing)
 - [Location Transparency](Remoting)
-- Akka and the Java Memory Model
 - [Message Delivery Reliability](Message Delivery Reliability)
 - [Configuration](Configuration)
 
@@ -25,20 +24,20 @@
 
 #### Actors
 
-- [[Actors]]
-- [[C# Actors]]
-- [[F# Actors]]
-- Typed Actors
+- [Actors](Actors)
+- [C# Actors](C# Actors)
+- [F# Actors](F# Actors)
+- [Typed Actors](Typed actors)
 - [Finite State Machines](FSM)
 - Fault Tolerance
-- [[Dispatchers]]
-- [[Mailboxes]]
-- [[Routing]]
-- [[Actor lifecycle]]
-- [[Props]]
-- [[Receive timeout]]
-- [[Dependency injection]]
-- [[Stash]]
+- [Dispatchers](Dispatchers)
+- [Mailboxes](Mailboxes)
+- [Routing](Routing)
+- [Actor lifecycle](Actor lifecycle)
+- [Props](Props)
+- [Receive timeout](Receive timeout)
+- [Dependency injection](Dependency injection)
+- [Stash](Stash)
 - Persistence (Not ported to Akka.NET yet)
 - Testing Actor Systems
 
