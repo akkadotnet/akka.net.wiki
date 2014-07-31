@@ -1,3 +1,7 @@
+>**Note**<br/>
+This describes how JVM Akka has been used.
+Akka.NET is still in Beta and production examples rare.
+
 We see Akka being adopted by many large organizations in a big range of industries all from investment and merchant banking, retail and social media, simulation, gaming and betting, automobile and traffic systems, health care, data analytics and much more. Any system that have the need for high-throughput and low latency is a good candidate for using Akka.
 
 There is a great discussion on use-cases for Akka with some good write-ups by production users here
@@ -11,7 +15,7 @@ Scale up, scale out, fault-tolerance / HA
 Service REST, SOAP, Cometd, WebSockets etc Act as message hub / integration layer Scale up, scale out, fault-tolerance / HA
 
 #### Concurrency/parallelism (any app)
-Correct Simple to work with and understand Just add the assemblies to your existing .NET project
+Correct Simple to work with and understand Just add the jars to your existing JVM project (use Scala, Java, Groovy or JRuby)
 
 #### Simulation
 Master/Worker, Compute Grid, MapReduce etc.
