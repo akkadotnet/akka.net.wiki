@@ -36,7 +36,7 @@ var system = ActorSystem.Create("Mysystem",config);
 
 ####Using a .NET config file:
 
->**WARNING:**<br/>
+>**Warning:**<br/>
 Be extra careful when copying the configuration from hardcoded strings. Be on alert for double quotation marks, which may cause failures during ActorSystem creation.<br/>
 Example:<br/>
 The below string in the .config file is incorrect.<br/>
