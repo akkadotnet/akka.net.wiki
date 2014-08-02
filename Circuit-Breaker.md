@@ -80,7 +80,7 @@ call as well as a synchronous one:
 .. includecode:: code/docs/circuitbreaker/DangerousJavaActor.java
    :include: circuit-breaker-usage
 
->**Node**<br/>
+>**Note**<br/>
 Using the :class:`CircuitBreaker` companion object's `apply` or `create` methods
 will return a :class:`CircuitBreaker` where callbacks are executed in the caller's thread.
 This can be useful if the asynchronous :class:`Future` behavior is unnecessary, for
