@@ -4,7 +4,7 @@ An Akka `MessageDispatcher` is what makes Akka Actors "tick", it is the engine o
 Every `ActorSystem` will have a default dispatcher that will be used in case nothing else is configured for an Actor. The default dispatcher can be configured using `akka.actor.default-dispatcher`, and is by default a `Dispatcher`.
 
 #### Actors multiplexing on .NET thread pool
-[[/images/ThreadMultiplex.png]]
+![Thread Multiplex](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/ThreadMultiplex.png)
 
 ## Looking up a Dispatcher
 Dispatchers implement the ExecutionContext interface and can thus be used to run Future invocations etc.
