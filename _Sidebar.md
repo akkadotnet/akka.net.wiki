@@ -34,18 +34,11 @@
 - [Receive timeout](Receive timeout)
 - [Dependency injection](Dependency injection)
 - [Stash](Stash)
-- Persistence (Not ported to Akka.NET yet)
-- Testing Actor Systems
 
 #### Networking
 
-- Cluster Specification (Not ported to Akka.NET yet)
-- Cluster Usage (Not ported to Akka.NET yet)
 - [Remoting](Remoting)
 - [Serialization](Serialization)
-- I/O (Not ported to Akka.NET yet)
-- Using TCP
-- Using UDP
 
 #### Utilities
 
@@ -54,26 +47,15 @@
 - [Scheduler](Scheduler)
 - [Circuit Breaker](Circuit Breaker)
 
-#### HowTo: Common Patterns
-
-- [Scheduling Periodic Messages](Scheduling Periodic Messages)
-- [[Single-Use Actor Trees with High-Level Error Reporting]]
-
-#### Experimental Modules
-
-- [[Persistence]](Not ported to Akka.NET yet)
-- [[Multi Node Testing]]
-
 #### Information for Akka Developers
 
 - [Building and Distributing Akka.NET](Building and Distributing Akka.NET)
-- [Developer Guidelines](Developer Guidelines)
-- [Documentation Guidelines](Documentation Guidelines)
+- [Developer Guidelines](Developer guidelines)
+- [Documentation Guidelines](Documentation guidelines)
 - [Team](Team)
 
 #### Project Information
 
-- [Issue Tracking](https://github.com/akkadotnet/akka.net/issues?state=open)
 - [Licenses](Licenses)
 - [Sponsors](Sponsors)
 - [Project](Project)
