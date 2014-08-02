@@ -15,7 +15,7 @@
 - [Supervision and Monitoring](Supervision)
 - [Actor References, Paths and Addresses](Addressing)
 - [Location Transparency](Remoting)
-- [Message Delivery Reliability](Message Delivery Reliability)
+- [Message Delivery Reliability](Message delivery reliability)
 - [Configuration](Configuration)
 
 #### Actors
