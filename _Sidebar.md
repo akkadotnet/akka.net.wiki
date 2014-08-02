@@ -7,8 +7,6 @@
 - [Use-case and Deployment Scenarios](Use case and Deployment Scenarios)
 - [Examples of use-cases for Akka](Examples of use cases for Akka)
 
-***
-
 #### General
 
 - [Terminology, Concepts](Terminology)
@@ -19,8 +17,6 @@
 - [Location Transparency](Remoting)
 - [Message Delivery Reliability](Message Delivery Reliability)
 - [Configuration](Configuration)
-
-***
 
 #### Actors
 
@@ -41,8 +37,6 @@
 - Persistence (Not ported to Akka.NET yet)
 - Testing Actor Systems
 
-***
-
 #### Networking
 
 - Cluster Specification (Not ported to Akka.NET yet)
@@ -53,8 +47,6 @@
 - Using TCP
 - Using UDP
 
-***
-
 #### Utilities
 
 - [EventBus](EventBus)
@@ -62,21 +54,15 @@
 - [Scheduler](Scheduler)
 - [Circuit Breaker](Circuit Breaker)
 
-***
-
 #### HowTo: Common Patterns
 
 - [Scheduling Periodic Messages](Scheduling Periodic Messages)
 - [[Single-Use Actor Trees with High-Level Error Reporting]]
 
-***
-
 #### Experimental Modules
 
 - [[Persistence]](Not ported to Akka.NET yet)
 - [[Multi Node Testing]]
-
-***
 
 #### Information for Akka Developers
 
@@ -85,16 +71,12 @@
 - [Documentation Guidelines](Documentation Guidelines)
 - [Team](Team)
 
-***
-
 #### Project Information
 
 - [Issue Tracking](https://github.com/akkadotnet/akka.net/issues?state=open)
 - [Licenses](Licenses)
 - [Sponsors](Sponsors)
 - [Project](Project)
-
-***
 
 #### Additional Information
 
