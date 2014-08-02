@@ -47,8 +47,8 @@
 
 - Cluster Specification (Not ported to Akka.NET yet)
 - Cluster Usage (Not ported to Akka.NET yet)
-- [[Remoting]]
-- [[Serialization]]
+- [Remoting](Remoting)
+- [Serialization](Serialization)
 - I/O (Not ported to Akka.NET yet)
 - Using TCP
 - Using UDP
@@ -57,16 +57,16 @@
 
 #### Utilities
 
-- [[EventBus]]
-- [[Logging]]
-- [[Scheduler]]
-- [[Circuit Breaker]]
+- [EventBus](EventBus)
+- [Logging](Logging)
+- [Scheduler](Scheduler)
+- [Circuit Breaker](Circuit Breaker)
 
 ***
 
 #### HowTo: Common Patterns
 
-- [[Scheduling Periodic Messages]]
+- [Scheduling Periodic Messages](Scheduling Periodic Messages)
 - [[Single-Use Actor Trees with High-Level Error Reporting]]
 
 ***
@@ -80,23 +80,23 @@
 
 #### Information for Akka Developers
 
-- [[Building and Distributing Akka.NET]]
-- [[Developer Guidelines]]
-- [[Documentation Guidelines]]
-- [[Team]]
+- [Building and Distributing Akka.NET](Building and Distributing Akka.NET)
+- [Developer Guidelines](Developer Guidelines)
+- [Documentation Guidelines](Documentation Guidelines)
+- [Team](Team)
 
 ***
 
 #### Project Information
 
 - [Issue Tracking](https://github.com/akkadotnet/akka.net/issues?state=open)
-- [[Licenses]]
-- [[Sponsors]]
-- [[Project]]
+- [Licenses](Licenses)
+- [Sponsors](Sponsors)
+- [Project](Project)
 
 ***
 
 #### Additional Information
 
-- [[Frequently Asked Questions]]
-- [[Books]]
+- [Frequently Asked Questions](FAQ)
+- [Books](Books)
