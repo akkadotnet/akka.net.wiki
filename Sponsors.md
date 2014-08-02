@@ -1,3 +1,3 @@
 #Sponsors
 
-[[/images/sponsors/MarkedUp.png]]
+![MarkedUp](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/MarkedUp.png)
