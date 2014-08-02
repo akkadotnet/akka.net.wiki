@@ -25,8 +25,8 @@
 #### Actors
 
 - [Actors](Actors)
-- [C# Actors](C%23 Actors)
-- [F# Actors](F%23 Actors)
+- [C# Actors](C%23 actors)
+- [F# Actors](F%23 actors)
 - [Typed Actors](Typed actors)
 - [Finite State Machines](FSM)
 - Fault Tolerance
