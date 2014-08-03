@@ -1,4 +1,4 @@
-##Akka.NET License
+## Akka.NET License
 ```
 This software is licensed under the Apache 2 license, quoted below.
  
@@ -16,8 +16,8 @@ WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 License for the specific language governing permissions and limitations under
 the License.
 ```
-##Akka.NET Committer License Agreement
+## Akka.NET Committer License Agreement
 TODO
 
-##Licenses for Dependency Libraries
+## Licenses for Dependency Libraries
 Each dependency and its license can be seen in the project build file (the comment on the side of each dependency
