@@ -1,3 +1,5 @@
+# Why Akka?
+
 ## What features can the Akka.NET platform offer, over the competition?
 Akka.NET provides scalable real-time transaction processing.
 
