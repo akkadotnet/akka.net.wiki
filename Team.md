@@ -5,4 +5,5 @@
 |Håkan Canberger    | Core Team |
 |Jérémie Chassaing  | Core Team |
 |Bartosz Sypytkowski| Core Team |
+|David Smith        | Core Team |
 
