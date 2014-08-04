@@ -1,4 +1,4 @@
-#### Introduction
+### Introduction
 
 - [What is Akka?](What is Akka)
 - [Why Akka?](Why Akka)
@@ -7,7 +7,7 @@
 - [Use-case and Deployment Scenarios](Use case and Deployment Scenarios)
 - [Examples of use-cases for Akka](Examples of use cases for Akka)
 
-#### General
+### General
 
 - [Terminology, Concepts](Terminology)
 - [Actor Systems](Actor Systems)
@@ -18,7 +18,7 @@
 - [Message Delivery Reliability](Message delivery reliability)
 - [Configuration](Configuration)
 
-#### Actors
+### Actors
 
 - [Actors](Actors)
 - [C# Actors](C%23 actors)
@@ -35,32 +35,32 @@
 - [Dependency injection](Dependency injection)
 - [Stash](Stash)
 
-#### Networking
+### Networking
 
 - [Remoting](Remoting)
 - [Serialization](Serialization)
 
-#### Utilities
+### Utilities
 
 - [EventBus](EventBus)
 - [Logging](Logging)
 - [Scheduler](Scheduler)
 - [Circuit Breaker](Circuit Breaker)
 
-#### Information for Akka Developers
+### Information for Akka Developers
 
 - [Building and Distributing Akka.NET](Building and Distributing Akka.NET)
 - [Developer Guidelines](Developer guidelines)
 - [Documentation Guidelines](Documentation guidelines)
 - [Team](Team)
 
-#### Project Information
+### Project Information
 
 - [Licenses](Licenses)
 - [Sponsors](Sponsors)
 - [Project](Project)
 
-#### Additional Information
+### Additional Information
 
 - [Frequently Asked Questions](FAQ)
 - [Books](Books)  
