@@ -1,5 +1,3 @@
-## Akka.NET 
-
 #### Introduction
 
 - [What is Akka?](What is Akka)
