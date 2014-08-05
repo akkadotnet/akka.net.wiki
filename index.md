@@ -25,7 +25,7 @@
 - [F# API](FSharp API)
 - [Typed Actors](Typed actors)
 - [Finite State Machines](FSM)
-- Fault Tolerance
+- [[Fault Tolerance]]
 - [Dispatchers](Dispatchers)
 - [Mailboxes](Mailboxes)
 - [Routing](Routing)
