@@ -205,7 +205,7 @@ moodActor.Tell("Mood?", Self);            // Result: "I'm neutral"
 
 >**Note**<br/> In this case care must be taken to ensure that the number of `Unbecome()` matches the number of `Become(..., discardOld: false)` ones in the long run, otherwise this amounts to a memory leak (which is why this behavior is not the default).
 
-#### Tip!
+>**Note**<br/>
 You can reuse Receive-specifications:
 ```c#
 public class MoodActor : ReceiveActor
@@ -244,8 +244,6 @@ public class MoodActor : ReceiveActor
   }
 }
 ```
-
-#### Warning!
 
 >**Warning**<br/>
 Do not add other statements than Receive in Become-declarations. The result of doing so is undefined.
