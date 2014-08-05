@@ -1,6 +1,6 @@
 # Fault Tolerance
 
-As explained in [Actor Systems](Actor Systems) each actor is the supervisor of its
+As explained in [Actor Systems](ActorSystem) each actor is the supervisor of its
 children, and as such each actor defines fault handling supervisor strategy.
 This strategy cannot be changed afterwards as it is an integral part of the
 actor system’s structure.
