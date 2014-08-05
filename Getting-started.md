@@ -65,13 +65,32 @@ public class GreetingActor : ReceiveActor
 
 Now it's time to consume our actor, we do so by creating an `ActorSystem` and calling `ActorOf`
 
-```csharp
-//create a new actor system (a container for your actors)
-var system = ActorSystem.Create("MySystem");
-//create your actor and get a reference to it.
-//this will be an "ActorRef", which is not a reference to the actual actor instance
-//but rather a client or proxy to it
-var greeter = system.ActorOf<GreetingActor>("greeter");
-//send a message to the actor
-greeter.Tell(new Greet("World"));
+```c#
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+//Add these two lines
+using Akka;
+using Akka.Actor;
+
+namespace ConsoleApplication11
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            //create a new actor system (a container for your actors)
+            var system = ActorSystem.Create("MySystem");
+            //create your actor and get a reference to it.
+            //this will be an "ActorRef", which is not a reference to the actual actor instance
+            //but rather a client or proxy to it
+            var greeter = system.ActorOf<GreetingActor>("greeter");
+            //send a message to the actor
+            greeter.Tell(new Greet("World"));
+        }
+    }
+}
 ```
