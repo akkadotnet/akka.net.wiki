@@ -105,22 +105,22 @@ As described in Actor References, Paths and Addresses, each actor has a unique l
 
 ```csharp
 // will look up this absolute path
-getContext().actorSelection("/user/serviceA/actor");
+Context.ActorSelection("/user/serviceA/actor");
 // will look up sibling beneath same supervisor
-getContext().actorSelection("../joe");
+Context.ActorSelection("../joe");
 ```
-The supplied path is parsed as a java.net.URI, which basically means that it is split on / into path elements. If the path starts with /, it is absolute and the look-up starts at the root guardian (which is the parent of "/user"); otherwise it starts at the current actor. If a path element equals .., the look-up will take a step “up” towards the supervisor of the currently traversed actor, otherwise it will step “down” to the named child. It should be noted that the .. in actor paths here always means the logical structure, i.e. the supervisor.
+The supplied path is parsed as a `System.URI`, which basically means that it is split on / into path elements. If the path starts with /, it is absolute and the look-up starts at the root guardian (which is the parent of "/user"); otherwise it starts at the current actor. If a path element equals .., the look-up will take a step “up” towards the supervisor of the currently traversed actor, otherwise it will step “down” to the named child. It should be noted that the .. in actor paths here always means the logical structure, i.e. the supervisor.
 
 The path elements of an actor selection may contain wildcard patterns allowing for broadcasting of messages to that section:
 ```csharp
 // will look all children to serviceB with names starting with worker
-getContext().actorSelection("/user/serviceB/worker*");
+Context.ActorSelection("/user/serviceB/worker*");
 // will look up all siblings beneath same supervisor
-getContext().actorSelection("../*");
+Context.ActorSelection("../*");
 ```
-Messages can be sent via the ActorSelection and the path of the ActorSelection is looked up when delivering each message. If the selection does not match any actors the message will be dropped.
+Messages can be sent via the `ActorSelection` and the path of the `ActorSelection`is looked up when delivering each message. If the selection does not match any actors the message will be dropped.
 
-To acquire an ActorRef for an ActorSelection you need to send a message to the selection and use the getSender reference of the reply from the actor. There is a built-in Identify message that all Actors will understand and automatically reply to with a ActorIdentity message containing the ActorRef. This message is handled specially by the actors which are traversed in the sense that if a concrete name lookup fails (i.e. a non-wildcard path element does not correspond to a live actor) then a negative result is generated. Please note that this does not mean that delivery of that reply is guaranteed, it still is a normal message.
+To acquire an `AtorRef` for an `ActorSelection` you need to send a message to the selection and use the `Sender` reference of the reply from the actor. There is a built-in Identify message that all Actors will understand and automatically reply to with a `ActorIdentity` message containing the ActorRef. This message is handled specially by the actors which are traversed in the sense that if a concrete name lookup fails (i.e. a non-wildcard path element does not correspond to a live actor) then a negative result is generated. Please note that this does not mean that delivery of that reply is guaranteed, it still is a normal message.
 
 ```csharp
 import akka.actor.ActorIdentity;
@@ -165,7 +165,7 @@ public class Follower extends UntypedActor {
   }
 }
 ```
-You can also acquire an ActorRef for an ActorSelection with the resolveOne method of the ActorSelection. It returns a Future of the matching ActorRef if such an actor exists. It is completed with failure [[akka.actor.ActorNotFound]] if no such actor exists or the identification didn't complete within the supplied timeout.
+You can also acquire an ActorRef for an ActorSelection with the resolveOne method of the ActorSelection. It returns a Future of the matching ActorRef if such an actor exists. It is completed with failure `akka.actor.ActorNotFound` if no such actor exists or the identification didn't complete within the supplied timeout.
 
 Remote actor addresses may also be looked up, if remoting is enabled:
 ```csharp
