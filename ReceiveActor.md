@@ -203,7 +203,7 @@ moodActor.Tell("Snap out of it!", Self);  // Result: reverts back to neutral usi
 moodActor.Tell("Mood?", Self);            // Result: "I'm neutral"
 ```
 
-**Note**: In this case care must be taken to ensure that the number of `Unbecome()` matches the number of `Become(..., discardOld: false)` ones in the long run, otherwise this amounts to a memory leak (which is why this behavior is not the default).
+>**Note**<br/> In this case care must be taken to ensure that the number of `Unbecome()` matches the number of `Become(..., discardOld: false)` ones in the long run, otherwise this amounts to a memory leak (which is why this behavior is not the default).
 
 #### Tip!
 You can reuse Receive-specifications:
