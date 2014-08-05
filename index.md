@@ -65,4 +65,5 @@
 ### Additional Information
 
 - [Frequently Asked Questions](FAQ)
+- [Online resources](Resources)  
 - [Books](Books)  
