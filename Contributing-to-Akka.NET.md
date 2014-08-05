@@ -10,10 +10,8 @@ If you want to contribute code to Akka.NET, here's how:
 
 
 ## Contribution Guidelines
-Here are some guidelines to keep in mind when you're considering making some changes to AkkaDotNet:
-* Please include relevant unit tests / specs along with your changes if appropriate.
-* Try to include descriptive commit messages, even if you squash them before sending a pull request.
-* If you aren't sure how something works or want to solicit input from other AkkaDotNet developers before making a change, you can [create an issue](https://github.com/akkadotnet/akka.net/issues/new) with the `discussion` tag or reach out to [AkkaDotNet on Twitter](https://twitter.com/AkkaDotNet).
+
+See [Contributor guidelines](Contributor guidelines)
 
 ## Building Akka.NET
 For instructions on how to build Akka.NET, please see [Building Akka .NET](https://github.com/akkadotnet/akka.net/wiki/Building-and-Distributing-Akka.NET).
