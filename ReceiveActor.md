@@ -54,6 +54,7 @@ Receive<string>(s => Console.WriteLine("3: " + s));                     //3
 >**Note**<br/> that even though the predicate for the second handler matches, and that the third handler matches all messages of type `string` only the first handler is invoked.
 
 **Example**: If the actor receives the message "1234", then "2: 1234" will be written to the console.
+
 **Example**: If the actor receives the message "12", then "3: 12" will be written on the console.
 
 #### Predicates position
@@ -134,7 +135,7 @@ Receive(typeof(string), obj =>
   });
 ```
 
-###Become
+### Become
 You can switch the handler at runtime using `Become()` which replaces the current handler with a new one.
 ```c#
 public class MoodActor : ReceiveActor
@@ -205,7 +206,6 @@ moodActor.Tell("Mood?", Self);            // Result: "I'm neutral"
 
 >**Note**<br/> In this case care must be taken to ensure that the number of `Unbecome()` matches the number of `Become(..., discardOld: false)` ones in the long run, otherwise this amounts to a memory leak (which is why this behavior is not the default).
 
->**Note**<br/>
 You can reuse Receive-specifications:
 ```c#
 public class MoodActor : ReceiveActor
