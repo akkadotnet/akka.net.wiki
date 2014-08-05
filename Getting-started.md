@@ -93,12 +93,15 @@ namespace ConsoleApplication11
         public string Who { get;private set; }
     }
 
-    //Create the actor class
+    // Create the actor class
     public class GreetingActor : ReceiveActor
     {
         public GreetingActor()
         {
-            Receive<Greet>(greet => Console.WriteLine("Hello {0}", greet.Who));
+            // Tell the actor to respond 
+            // to the Greet message
+            Receive<Greet>(greet => 
+               Console.WriteLine("Hello {0}", greet.Who));
         }
     }
 
@@ -134,12 +137,12 @@ namespace ConsoleApplication11
         public string Who { get;private set; }
     }
 
-    //Create the actor class
     public class GreetingActor : ReceiveActor
     {
         public GreetingActor()
         {
-            Receive<Greet>(greet => Console.WriteLine("Hello {0}", greet.Who));
+            Receive<Greet>(greet => 
+               Console.WriteLine("Hello {0}", greet.Who));
         }
     }
 
