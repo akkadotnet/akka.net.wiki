@@ -23,6 +23,7 @@
 - [Actors](Actors)
 - [Working with actors](Working with actors)
 - [F# API](FSharp API)
+- [ReceiveActors](ReceiveActor)
 - [Typed Actors](Typed actors)
 - [Finite State Machines](FSM)
 - [Fault Tolerance](Fault tolerance)
