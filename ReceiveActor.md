@@ -246,7 +246,10 @@ public class MoodActor : ReceiveActor
 ```
 
 #### Warning!
+
+>**Warning**<br/>
 Do not add other statements than Receive in Become-declarations. The result of doing so is undefined.
+
 ```c#
 Receive<string>(s => s == "Grumpy", _ => Become(Grumpy, discardOld: false));
 ...
@@ -274,5 +277,5 @@ private void Grumpy()
 }
 ```
 
-###ActorBase vs UntypedActor vs ReceiveActor
+### ActorBase vs ReceiveActor
 TODO
