@@ -40,14 +40,34 @@ namespace ConsoleApplication11
 First, we need to create a message type that our actor will respond to:
 
 ```csharp
-//Create an (immutable) message type that your actor will respond to
-public class Greet
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+//Add these two lines
+using Akka;
+using Akka.Actor;
+
+namespace ConsoleApplication11
 {
-    public Greet(string who)
+    //Create an (immutable) message type that your actor will respond to
+    public class Greet
     {
-        Who = who;
+        public Greet(string who)
+        {
+            Who = who;
+        }
+        public string Who { get;private set; }
     }
-    public string Who { get;private set; }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+        }
+    }
 }
 ```
 
