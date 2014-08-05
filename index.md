@@ -21,8 +21,8 @@
 ### Actors
 
 - [Actors](Actors)
-- [C# Actors](C%23 actors)
-- [F# Actors](F%23 actors)
+- [Working with actors](Working with actors)
+- [F# API](FSharp API)
 - [Typed Actors](Typed actors)
 - [Finite State Machines](FSM)
 - Fault Tolerance
@@ -50,7 +50,7 @@
 ### Information for Akka Developers
 
 - [Building and Distributing Akka.NET](Building and Distributing Akka.NET)
-- [Developer Guidelines](Developer guidelines)
+- [Contributor guidelines](Contributor guidelines)
 - [Documentation Guidelines](Documentation guidelines)
 - [Team](Team)
 
