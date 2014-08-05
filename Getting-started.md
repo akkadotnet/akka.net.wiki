@@ -83,7 +83,6 @@ using Akka.Actor;
 
 namespace ConsoleApplication11
 {
-    //Create an (immutable) message type that your actor will respond to
     public class Greet
     {
         public Greet(string who)
@@ -127,7 +126,6 @@ using Akka.Actor;
 
 namespace ConsoleApplication11
 {
-    //Create an (immutable) message type that your actor will respond to
     public class Greet
     {
         public Greet(string who)
