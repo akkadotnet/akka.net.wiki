@@ -151,7 +151,8 @@ namespace ConsoleApplication11
             //create a new actor system (a container for your actors)
             var system = ActorSystem.Create("MySystem");
             //create your actor and get a reference to it.
-            //this will be an "ActorRef", which is not a reference to the actual actor instance
+            //this will be an "ActorRef", which is not a 
+            //reference to the actual actor instance
             //but rather a client or proxy to it
             var greeter = system.ActorOf<GreetingActor>("greeter");
             //send a message to the actor
@@ -160,3 +161,5 @@ namespace ConsoleApplication11
     }
 }
 ```
+
+That is it, your actor is now ready to consume messages sent from any number of calling threads.
