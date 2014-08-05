@@ -1,14 +1,15 @@
 # Contributor guidelines
 
-Here are some guidelines to keep in mind when you're considering making some changes to AkkaDotNet:
-* Please include relevant unit tests / specs along with your changes if appropriate.
-* Try to include descriptive commit messages, even if you squash them before sending a pull request.
-* If you aren't sure how something works or want to solicit input from other AkkaDotNet developers before making a change, you can [create an issue](https://github.com/akkadotnet/akka.net/issues/new) with the `discussion` tag or reach out to [AkkaDotNet on Twitter](https://twitter.com/AkkaDotNet).
-
 ## To be considered while porting Akka to Akka.NET
+
+Here are some guidelines to keep in mind when you're considering making some changes to AkkaDotNet:
+
 - Be .NET idiomatic, e.g. do not port `Duration` or `Future`, use `Timespan` and `Task<T>`
 - Stay as close as possible to the original JVM implementation, https://github.com/akka/akka
 - Do not add features that does not exist in JVM Akka into the core Akka.NET framework
+- Please include relevant unit tests / specs along with your changes if appropriate.
+- Try to include descriptive commit messages, even if you squash them before sending a pull request.
+- If you aren't sure how something works or want to solicit input from other AkkaDotNet developers before making a change, you can [create an issue](https://github.com/akkadotnet/akka.net/issues/new) with the `discussion` tag or reach out to [AkkaDotNet on Twitter](https://twitter.com/AkkaDotNet).
 
 ## Coding conventions
 - Use the default Resharper guidelines for code
