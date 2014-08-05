@@ -13,7 +13,7 @@ Here are some guidelines to keep in mind when you're considering making some cha
 
 ## Coding conventions
 - Use the default Resharper guidelines for code
-  - Private member fields start with `_`, i.e. _camelCased
+  - Private member fields start with `_`, i.e. `_camelCased`
   - PascalCased public and protected Properties and Methods.
   - TODO.. Anyone got a complete list for this?
 - 4 spaces for indentation
