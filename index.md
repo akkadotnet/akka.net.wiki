@@ -25,9 +25,9 @@
 - [F# API](FSharp API)
 - [Typed Actors](Typed actors)
 - [Finite State Machines](FSM)
-- [[Fault Tolerance]]
+- [Fault Tolerance](Fault tolerance)
 - [Dispatchers](Dispatchers)
-- [Mailboxes](Mailboxes)
+- [Mailboxes](Mailbox)
 - [Routing](Routing)
 - [Actor lifecycle](Actor lifecycle)
 - [Props](Props)
@@ -43,9 +43,10 @@
 ### Utilities
 
 - [EventBus](EventBus)
+- [EventStream](EventStream)
 - [Logging](Logging)
 - [Scheduler](Scheduler)
-- [Circuit Breaker](Circuit Breaker)
+- [Circuit Breaker](CircuitBreaker)
 
 ### Information for Akka Developers
 
