@@ -46,7 +46,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-//Add these two lines
 using Akka;
 using Akka.Actor;
 
@@ -73,14 +72,42 @@ namespace ConsoleApplication11
 
 Once we have the message type, we can create our Actor:
 ```csharp
-//Create the actor class
-public class GreetingActor : ReceiveActor
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+using Akka;
+using Akka.Actor;
+
+namespace ConsoleApplication11
 {
-    public GreetingActor()
+    //Create an (immutable) message type that your actor will respond to
+    public class Greet
     {
-        Receive<Greet>(greet => Console.WriteLine("Hello {0}", greet.Who));
+        public Greet(string who)
+        {
+            Who = who;
+        }
+        public string Who { get;private set; }
     }
-}
+
+    //Create the actor class
+    public class GreetingActor : ReceiveActor
+    {
+        public GreetingActor()
+        {
+            Receive<Greet>(greet => Console.WriteLine("Hello {0}", greet.Who));
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+        }
+    }
 ```
 
 Now it's time to consume our actor, we do so by creating an `ActorSystem` and calling `ActorOf`
@@ -97,6 +124,25 @@ using Akka.Actor;
 
 namespace ConsoleApplication11
 {
+    //Create an (immutable) message type that your actor will respond to
+    public class Greet
+    {
+        public Greet(string who)
+        {
+            Who = who;
+        }
+        public string Who { get;private set; }
+    }
+
+    //Create the actor class
+    public class GreetingActor : ReceiveActor
+    {
+        public GreetingActor()
+        {
+            Receive<Greet>(greet => Console.WriteLine("Hello {0}", greet.Who));
+        }
+    }
+
     class Program
     {
         static void Main(string[] args)
