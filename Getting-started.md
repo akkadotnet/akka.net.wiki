@@ -2,18 +2,16 @@
 
 This tutorial is intended to give an introduction to using Akka.NET by creating a simple greeter actor using C#.
 
-## Create a new Console Application
+## Set up your project
 
 Start visual studio and create a new C# Console Application.
+Once we have our console application, we need to open up the Package Manager Console and type:
 
-## Install Akka.NET
-
-Open up the Package Manager Console and type:
 ```
 PM> Install-Package Akka
 ```
 
-## Add the relevant using statements
+Then we need to add the relevant using statements:
 
 ```c#
 using System;
@@ -37,5 +35,43 @@ namespace ConsoleApplication11
 }
 ```
 
-## Write your first Actor
+## Create your first actor
 
+First, we need to create a message type that our actor will respond to:
+
+```csharp
+//Create an (immutable) message type that your actor will respond to
+public class Greet
+{
+    public Greet(string who)
+    {
+        Who = who;
+    }
+    public string Who { get;private set; }
+}
+```
+
+Once we have the message type, we can create our Actor:
+```csharp
+//Create the actor class
+public class GreetingActor : ReceiveActor
+{
+    public GreetingActor()
+    {
+        Receive<Greet>(greet => Console.WriteLine("Hello {0}", greet.Who));
+    }
+}
+```
+
+Now it's time to consume our actor, we do so by creating an `ActorSystem` and calling `ActorOf`
+
+```csharp
+//create a new actor system (a container for your actors)
+var system = ActorSystem.Create("MySystem");
+//create your actor and get a reference to it.
+//this will be an "ActorRef", which is not a reference to the actual actor instance
+//but rather a client or proxy to it
+var greeter = system.ActorOf<GreetingActor>("greeter");
+//send a message to the actor
+greeter.Tell(new Greet("World"));
+```
