@@ -14,6 +14,7 @@ An `ActorRef` always represents an incarnation (path and UID) not just a given p
 In order to be notified when another actor terminates (i.e. stops permanently, not temporary failure and restart), an actor may register itself for reception of the Terminated message dispatched by the other actor upon termination (see Stopping Actors). This service is provided by the DeathWatch component of the actor system.
 
 Registering a monitor is easy (see fourth line, the rest is for demonstrating the whole functionality):
+
 ```csharp
 import akka.actor.Terminated;
 public class WatchActor extends UntypedActor {
@@ -48,7 +49,7 @@ It is also possible to deregister from watching another actor’s liveliness usi
 ### Start Hook
 Right after starting the actor, its preStart method is invoked.
 
-```chsarp
+```csharp
 @Override
 public void preStart() {
   child = getContext().actorOf(Props.empty());
