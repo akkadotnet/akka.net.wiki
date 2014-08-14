@@ -110,6 +110,7 @@ namespace ConsoleApplication11
         {
         }
     }
+}
 ```
 
 Now it's time to consume our actor, we do so by creating an `ActorSystem` and calling `ActorOf`
