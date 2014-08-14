@@ -18,7 +18,7 @@ ExecutionContext ex = system.Dispatchers.Lookup("my-dispatcher");
 ## Setting the dispatcher for an Actor
 So in case you want to give your Actor a different dispatcher than the default, you need to do two things, of which the first is is to configure the dispatcher:
 
-```
+```json
 my-dispatcher {
   # Dispatcher is the name of the event-based dispatcher
   type = Dispatcher
@@ -42,7 +42,7 @@ my-dispatcher {
 
 And here's another example that uses the `"thread-pool-executor"`:
 
-```
+```json
 my-thread-pool-dispatcher {
   # Dispatcher is the name of the event-based dispatcher
   type = Dispatcher
@@ -73,7 +73,7 @@ ActorRef myActor =
     "myactor");
 ```
 
-```
+```json
 akka.actor.deployment {
   /myactor {
     dispatcher = my-dispatcher
@@ -117,7 +117,7 @@ There are 4 different types of message dispatchers:
 ### More dispatcher configuration examples
 Configuring a `PinnedDispatcher`:
 
-```
+```json
 my-pinned-dispatcher {
   type = PinnedDispatcher
 }
