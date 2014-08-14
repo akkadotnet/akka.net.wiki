@@ -7,7 +7,7 @@ This tutorial is intended to give an introduction to using Akka.NET by creating 
 Start visual studio and create a new C# Console Application.
 Once we have our console application, we need to open up the Package Manager Console and type:
 
-```
+```PM
 PM> Install-Package Akka
 ```
 
