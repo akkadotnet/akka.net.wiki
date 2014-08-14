@@ -13,7 +13,7 @@ PM> Install-Package Akka
 
 Then we need to add the relevant using statements:
 
-```c#
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -114,7 +114,7 @@ namespace ConsoleApplication11
 
 Now it's time to consume our actor, we do so by creating an `ActorSystem` and calling `ActorOf`
 
-```c#
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Linq;
