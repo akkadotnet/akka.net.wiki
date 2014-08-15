@@ -1,11 +1,14 @@
-Welcome to the Akka.NET Wiki!
+# Documentation
 
 Wiki guidelines:
 
 Start with a H1 header 
-    # My header
+```
+# My header
+```
+Headers are used when generating the ToC for the Wiki site.
 
-code is documented using backtick fence notation:
+Code is documented using backtick fence notation:
 
     ```csharp
     public void foo()
