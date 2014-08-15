@@ -2,7 +2,8 @@ Welcome to the Akka.NET Wiki!
 
 Wiki guidelines:
 
-Start with a H1 header (`# My header`)
+Start with a H1 header 
+    # My header
 
 code is documented using backtick fence notation:
 
