@@ -1,5 +1,8 @@
+#  The Obligatory Hello World
+This example shows how to define and consume actors in both C# and F#
+
 ## Hello World using the C# API
-####Define a message:
+#### Define a message:
 ```csharp
 //Create an (immutable) message type that your actor will respond to
 public class Greet
