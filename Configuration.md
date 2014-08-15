@@ -1,8 +1,8 @@
-##HOCON Configuration
+# HOCON Configuration
 
 Read more about the [[HOCON]] spec.
 
-####Example config
+## Example config
 ```hocon
 akka {
     actor {
@@ -20,7 +20,7 @@ akka {
 }
 ```
 
-####Using hardcoded HOCON config in C# API
+## Using hardcoded HOCON config in C# API
 ```csharp
 var config = ConfigurationFactory.ParseString(@"
 akka.remote.helios.tcp {
@@ -34,7 +34,7 @@ akka.remote.helios.tcp {
 var system = ActorSystem.Create("Mysystem",config);
 ```
 
-####Using a .NET config file:
+## Using a .NET config file:
 
 >**Warning:**<br/>
 Be extra careful when copying the configuration from hardcoded strings. Be on alert for double quotation marks, which may cause failures during ActorSystem creation.<br/>
@@ -44,7 +44,7 @@ The below string in the .config file is incorrect.<br/>
 This is the correct form.<br/>
 `provider = "Akka.Remote.RemoteActorRefProvider, Akka.Remote"`
 
-#####App.config
+### App.config
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
