@@ -66,7 +66,7 @@ In addition, it offers:
 
 * `Sender` reference sender Actor of the last received message, typically used as described in Reply to messages
 
-* SupervisorStrategy user overridable definition the strategy to use for supervising child actors
+* `SupervisorStrategy` user overridable definition the strategy to use for supervising child actors
 
 This strategy is typically declared inside the actor in order to have access to the actor’s internal state within the decider function: since failure is communicated as a message sent to the supervisor and processed like other messages (albeit outside of the normal behavior), all values and variables within the actor are available, as is the getSender() reference (which will be the immediate child reporting the failure; if the original failure occurred within a distant descendant it is still reported one level up at a time).
 
@@ -85,19 +85,19 @@ The remaining visible methods are user-overridable life-cycle hooks which are de
 public override void PreStart() {
 }
  
-public override void PreRestart(Throwable reason, object message) {
-  for (ActorRef each : getContext().getChildren()) {
-    getContext().unwatch(each);
-    getContext().stop(each);
+protected override void PreRestart(Exceptionreason, object message) {
+  foreach (ActorRef each in Context.GetChildren()) {
+    Context.Unwatch(each);
+    Context.Stop(each);
   }
-  postStop();
+  PostStop();
 }
  
-public void postRestart(Throwable reason) {
-  preStart();
+protected override void PostRestart(Exception reason) {
+  PreStart();
 }
  
-public void postStop() {
+protected override void PostStop() {
 }
 ```
 The implementations shown above are the defaults provided by the UntypedActor class.
@@ -127,10 +127,10 @@ Messages can be sent via the `ActorSelection` and the path of the `ActorSelectio
 To acquire an `AtorRef` for an `ActorSelection` you need to send a message to the selection and use the `Sender` reference of the reply from the actor. There is a built-in Identify message that all Actors will understand and automatically reply to with a `ActorIdentity` message containing the ActorRef. This message is handled specially by the actors which are traversed in the sense that if a concrete name lookup fails (i.e. a non-wildcard path element does not correspond to a live actor) then a negative result is generated. Please note that this does not mean that delivery of that reply is guaranteed, it still is a normal message.
 
 ```csharp
-import akka.actor.ActorIdentity;
-import akka.actor.ActorSelection;
-import akka.actor.Identify;
-public class Follower extends UntypedActor {
+using Akka;
+using Akka.Actor;
+
+public class Follower : UntypedActor {
   final String identifyId = "1";
   {
     ActorSelection selection =
