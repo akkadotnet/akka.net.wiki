@@ -3,7 +3,7 @@
 Read more about the [[HOCON]] spec.
 
 ####Example config
-```javascript
+```hocon
 akka {
     actor {
         default-dispatcher.throughput = 20
