@@ -1,6 +1,6 @@
-## Using Receive
+# Using Receive
 
-### Inherit from ReceiveActor 
+## Inherit from ReceiveActor 
 
 In order to use the `Receive()` method inside an actor the actor must inherit from `ReceiveActor`.
 
@@ -25,7 +25,7 @@ private class MyActor : ReceiveActor
 
 Whenever a message of typ `string` is sent to **MyActor** the first handler is invoked and for messages of type `int` the second handler is used.
 
-### Handler priority
+## Handler priority
 If more than one handler matches, the one that appears first is used, and the others are not called.
 
 ```csharp
@@ -35,7 +35,7 @@ Receive<object>(o => Console.WriteLine("Received object: " + o));      //3
 ```
 **Example**: The actor receives a message of type `string`. Only the first handler is invoked, even though all three handlers can handle that message.
 
-### Using predicates
+## Using predicates
 By specifying a predicate, you can choose which messages to handle.
 ```csharp
 Receive<string>(s => s.Length>5, s => Console.WriteLine("Received string: " + s);
@@ -57,14 +57,14 @@ Receive<string>(s => Console.WriteLine("3: " + s));                     //3
 
 **Example**: If the actor receives the message "12", then "3: 12" will be written on the console.
 
-#### Predicates position
+### Predicates position
 Predicates can be specified *before* the action handler or *after*. These two declarations are equivalent:
 ```csharp
 Receive<string>(s => s.Length>5, s => Console.WriteLine("Received string: " + s));
 Receive<string>(s => Console.WriteLine("Received string: " + s, s => s.Length>5));
 ```
 
-### Receive using Funcs
+## Receive using Funcs
 More complex handlers can be specified using the `Receive<T>(Func<T,bool> handler)` overload. These are invoked if the message is of the specified type. If the func returns `true`, the message is considered handled, and no more handlers will be invoked.
 ```csharp
 Receive<string>(s => 
@@ -82,7 +82,7 @@ Receive<string>(s => Console.WriteLine("2: " + s);
 **Example**: The actor receives the message "123". Since it's a `string`, the first handler is invoked. The length is only 3 so the if clause will be false and `false` is returned. Since `false` was returned the next matching handler will be invoked, and "2: 123" will be written to the console.
 **Example**: The actor receives the message "123456". Since it's a `string`, the first handler is invoked. The length is greater than 5 so the if body will be called, and "1: 123456" will be written to the console. The handler returns `true` and therefore no more handlers will be invoked.
 
-### Unmatched messages
+## Unmatched messages
 If the actor receives a message for which no handler matches, the unhandled message is published to the `EventStream` wrapped in an `UnhandledMessage`. To change this behavior override `Unhandled(object message)`
 ```csharp
 protected override void Unhandled(object message)
@@ -92,7 +92,7 @@ protected override void Unhandled(object message)
 ```
 
 Another option is to add a handler last that matches all messages, using `ReceiveAny()`.
-### ReceiveAny
+## ReceiveAny
 To catch messages of any type the `ReceiveAny(Action<object> handler)` overload can be specified.
 ```csharp
 Receive<string>(s => Console.WriteLine("Received string: " + s);
@@ -111,7 +111,7 @@ ReceiveAny(o => Console.WriteLine("Received object: " + o);
 Receive<object>(0 => Console.WriteLine("Received object: " + o); 
 ```
 
-###Non generic overloads
+## Non generic overloads
 `Receive` has non generic overloads:
 ```csharp
 Receive(typeof(string), obj => Console.WriteLine(obj.ToString()) );
@@ -135,7 +135,7 @@ Receive(typeof(string), obj =>
   });
 ```
 
-### Become
+## Become
 You can switch the handler at runtime using `Become()` which replaces the current handler with a new one.
 ```csharp
 public class MoodActor : ReceiveActor
@@ -181,7 +181,7 @@ Receive<string>(s => s == "Grumpy", _ => Become(() =>
 }));
 ```
 
-### Become/Unbecome
+## Become/Unbecome
 In the examples above the receive handlers are replaced when `Become()` is called. The other way of using `Become` pushes the current handler on a stack making it possible to switch back to it using `Unbecome`:
 ```csharp
 Receive<string>(s => s == "Grumpy", _ => Become(Grumpy, discardOld: false));
@@ -275,5 +275,5 @@ private void Grumpy()
 }
 ```
 
-### ActorBase vs ReceiveActor
+## ActorBase vs ReceiveActor
 TODO
