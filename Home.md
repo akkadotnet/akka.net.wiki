@@ -16,6 +16,11 @@ Code is documented using backtick fence notation:
     }
     ```
 
+Notifications are done using backquote natation followed by `**warning**` or `**notification**`
+
+    >**note** some notification
+
+
 
 
 * [Documentation](Documentation)
