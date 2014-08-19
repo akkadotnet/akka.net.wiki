@@ -7,13 +7,13 @@ This tutorial is intended to give an introduction to using Akka.NET by creating 
 Start visual studio and create a new C# Console Application.
 Once we have our console application, we need to open up the Package Manager Console and type:
 
-```
+```PM
 PM> Install-Package Akka
 ```
 
 Then we need to add the relevant using statements:
 
-```c#
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -110,11 +110,12 @@ namespace ConsoleApplication11
         {
         }
     }
+}
 ```
 
 Now it's time to consume our actor, we do so by creating an `ActorSystem` and calling `ActorOf`
 
-```c#
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Linq;

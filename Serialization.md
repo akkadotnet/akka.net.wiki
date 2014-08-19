@@ -5,7 +5,7 @@ The serialization mechanism is both used by Akka internally to serialize message
 ##Usage
 Configuration
 For Akka to know which Serializer to use for what, you need edit your Configuration, in the "akka.actor.serializers"-section you bind names to implementations of the akka.serialization.Serializer you wish to use, like this:
-```
+```hocon
 akka {
   actor {
     serializers {
@@ -18,7 +18,7 @@ akka {
 ```
 After you've bound names to different implementations of Serializer you need to wire which classes should be serialized using which Serializer, this is done in the "akka.actor.serialization-bindings"-section:
 
-```
+```hocon
 akka {
   actor {
     serializers {
@@ -41,14 +41,14 @@ You only need to specify the name of an interface or abstract base class of the 
 
 Akka provides serializers for java.io.Serializable and protobuf com.google.protobuf.GeneratedMessage by default (the latter only if depending on the akka-remote module), so normally you don't need to add configuration for that; since com.google.protobuf.GeneratedMessage implements java.io.Serializable, protobuf messages will always by serialized using the protobuf protocol unless specifically overridden. In order to disable a default serializer, map its marker type to “none”:
 
-```
+```hocon
 akka.actor.serialization-bindings {
   "java.io.Serializable" = none
 }
 ```
 Verification
 If you want to verify that your messages are serializable you can enable the following config option:
-```
+```hocon
 akka {
   actor {
     serialize-messages = on
@@ -60,7 +60,7 @@ We only recommend using the config option turned on when you're running tests. I
 
 If you want to verify that your Props are serializable you can enable the following config option:
 
-```
+```hocon
 akka {
   actor {
     serialize-creators = on
