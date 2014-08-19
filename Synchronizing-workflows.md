@@ -12,7 +12,10 @@ public class TasksFailed {}
 public class JobSynchronizer
 {
      private readonly ActorRef _notifyStatus ;
-     private int _jobCount;
+
+     //TODO: don't use a counter incase of lost messages.
+     //use a dict of actorref , bool for completion status per actor instead
+     private int _jobCount; 
     
      public JobSynchronizer(ActorRef notifyStatus)
      {
