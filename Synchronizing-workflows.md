@@ -11,23 +11,29 @@ public class TasksFailed {}
 
 public class JobSynchronizer
 {
-     private readonly ActorRef _notifyAllDone;
+     private readonly ActorRef _notifyStatus ;
      private int _jobCount;
     
-     public JobSynchronizer(ActorRef notifyAllDone)
+     public JobSynchronizer(ActorRef notifyStatus)
      {
           SetReceiveTimeout(TimeSpan.FromSeconds(5));
-          _notifyAllDone = notifyAllDone;
+          _notifyStatus = notifyStatus ;
           Receive<SubTaskStarted>(_ => 
           {
              _jobCount ++;
+             CheckAllDone();
           });
           Receive<SubTaskEnded>(_ =>
           {
              _jobCount --;
+             CheckAllDone();
           });
           Receive<ReceiveTimeout>(_ =>
           {
+              //kill timeout
+              SetReceiveTimeout(null);
+              //
+              _notifyStatus.Tell(new TasksFailed());
           });
      }
 
@@ -35,7 +41,7 @@ public class JobSynchronizer
      {
          if(_jobCount == 0)
          {
-             notifyAllDone.Tell(new AllDone());
+             _notifyStatus.Tell(new TasksDone());
          }
      }
 }
