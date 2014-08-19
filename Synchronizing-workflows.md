@@ -9,7 +9,7 @@ public class SubTaskEnded {}
 public class TasksDone {} 
 public class TasksFailed {} 
 
-public class JobSynchronizer
+public class JobSynchronizer : ReceiveActor
 {
      private readonly ActorRef _notifyStatus ;
 
@@ -46,6 +46,29 @@ public class JobSynchronizer
          {
              _notifyStatus.Tell(new TasksDone());
          }
+     }
+}
+
+public class Worker : ReceiveActor
+{
+     private ActorRef _synchronizer;
+     public Worker(ActorRef synchronizer)
+     {
+           _synchronizer = synchronizer;
+           Receive<DoSomeWork>(work => 
+           {
+                _synchronizer.Tell(new SubTaskStarted());
+                //do work
+                var directories = GetDirectories(work.Directory);
+                foreach(var dir in directories)
+                {
+                    //recurse
+                    self.Tell(new Work(dir));                     
+                }
+
+                //do more work, e.g. process files
+                _synchronizer.Tell(new SubTaskEnded());
+           })
      }
 }
 ```
