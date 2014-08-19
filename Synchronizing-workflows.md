@@ -57,16 +57,20 @@ public class Worker : ReceiveActor
            _synchronizer = synchronizer;
            Receive<DoSomeWork>(work => 
            {
+                //notify the synchronizer that we are starting to do some work
                 _synchronizer.Tell(new SubTaskStarted());
                 //do work
                 var directories = GetDirectories(work.Directory);
                 foreach(var dir in directories)
                 {
-                    //recurse
+                    //tell self do do more work
+                    //(or fork out to Children to do more work)
                     self.Tell(new Work(dir));                     
                 }
 
                 //do more work, e.g. process files
+
+                //once we are done with this task, notify the synchronizer
                 _synchronizer.Tell(new SubTaskEnded());
            })
      }
