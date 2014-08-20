@@ -3,6 +3,12 @@ In this chapter we attempt to establish a common terminology to define a solid g
 ##Concurrency vs. Parallelism
 Concurrency and parallelism are related concepts, but there are small differences. Concurrency means that two or more tasks are making progress even though they might not be executing simultaneously. This can for example be realized with time slicing where parts of tasks are executed sequentially and mixed with parts of other tasks. Parallelism on the other hand arise when the execution can be truly simultaneous.
 
+###### Concurrency
+![Concurrency](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/concurrency.png)
+
+###### Parallelism
+![Concurrency](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/parallelism.png)
+
 ##Asynchronous vs. Synchronous
 A method call is considered synchronous if the caller cannot make progress until the method returns a value or throws an exception. On the other hand, an asynchronous call allows the caller to progress after a finite number of steps, and the completion of the method may be signalled via some additional mechanism (it might be a registered callback, a Future, or a message).
 
