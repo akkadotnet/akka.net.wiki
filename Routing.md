@@ -58,7 +58,7 @@ var router1 = context
 
 RoundRobinPool defined in code:
 
-```
+```csharp
 var router2 = context
      .ActorOf(new RoundRobinPool(5).Props(Props.Create<Worker>()), "router2");
 ```
