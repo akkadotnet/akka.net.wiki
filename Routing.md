@@ -52,13 +52,16 @@ akka.actor.deployment {
 ```
 
 ```csharp
-var router1 = context.ActorOf(new FromConfig().Props(Props.Create<Worker>()), "router1");
+var router1 = context
+     .ActorOf(new FromConfig().Props(Props.Create<Worker>()), "router1");
 ```
 
 RoundRobinPool defined in code:
 
 ```
-var router2 = context.ActorOf(new RoundRobinPool(5).Props(Props.Create<Worker>()), "router2");
+var router2 = context
+     .ActorOf(new RoundRobinPool(5).Props(Props.Create<Worker>()), "router2");
+```
 
 RoundRobinGroup defined in configuration:
 
@@ -70,6 +73,7 @@ akka.actor.deployment {
   }
 }
 ```
+
 
 ```csharp
 var router3 = context.ActorOf(new FromConfig().Props(), "router3");
