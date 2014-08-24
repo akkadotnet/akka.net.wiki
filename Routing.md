@@ -40,6 +40,41 @@ A Router that uses round-robin to select a connection. For concurrent calls, rou
 
 ![Round Robin Router](https://raw.githubusercontent.com/wiki/akkadotnet/akka.net/images/RoundRobinRouter.png)
 
+RoundRobinPool defined in configuration:
+
+```hocon
+akka.actor.deployment {
+  /parent/router1 {
+    router = round-robin-pool
+    nr-of-instances = 5
+  }
+}
+```
+
+```csharp
+var router1 = context.ActorOf(new FromConfig().Props(Props.Create<Worker>()), "router1");
+```
+
+RoundRobinPool defined in code:
+
+```
+var router2 = context.ActorOf(new RoundRobinPool(5).Props(Props.Create<Worker>()), "router2");
+
+RoundRobinGroup defined in configuration:
+
+```hocon
+akka.actor.deployment {
+  /parent/router3 {
+    router = round-robin-group
+    routees.paths = ["/user/workers/w1", "/user/workers/w2", "/user/workers/w3"]
+  }
+}
+```
+
+```csharp
+var router3 = context.ActorOf(new FromConfig().Props(), "router3");
+```
+
 ### ConsistentHash
 A Router that uses consistent hashing to select a connection based on the sent message.
 
