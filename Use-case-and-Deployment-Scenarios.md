@@ -2,7 +2,16 @@
 
 ### Console Application
 
+```json
+PM> install-package Akka
+PM> install-package Akka.Remote
+```
+
 ```csharp
+using Akka;
+using Akka.Actor;
+using Akka.Configuration;
+
 namespace Foo.Bar
 {
     class Program
