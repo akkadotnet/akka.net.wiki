@@ -2,7 +2,7 @@
 
 ### Console Application
 
-```json
+```csharp
 PM> install-package Akka
 PM> install-package Akka.Remote
 ```
