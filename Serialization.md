@@ -8,11 +8,11 @@ For Akka to know which Serializer to use for what, you need edit your Configurat
 ```hocon
 akka {
   actor {
-    serializers {
-      java = "akka.serialization.JavaSerializer"
-      proto = "akka.remote.serialization.ProtobufSerializer"
-      myown = "docs.serialization.MyOwnSerializer"
-    }
+     serializers { 
+        json = "Akka.Serialization.NewtonSoftJsonSerializer" 
+        java = "Akka.Serialization.JavaSerializer" # not used, reserves serializer identifier 
+        bytes = "Akka.Serialization.ByteArraySerializer" 
+     } 
   }
 }
 ```
@@ -21,31 +21,25 @@ After you've bound names to different implementations of Serializer you need to 
 ```hocon
 akka {
   actor {
-    serializers {
-      java = "akka.serialization.JavaSerializer"
-      proto = "akka.remote.serialization.ProtobufSerializer"
-      myown = "docs.serialization.MyOwnSerializer"
-    }
+     serializers { 
+        json = "Akka.Serialization.NewtonSoftJsonSerializer" 
+        java = "Akka.Serialization.JavaSerializer" # not used, reserves serializer identifier 
+        bytes = "Akka.Serialization.ByteArraySerializer" 
+        myown = "Acme.Inc.MySerializer, MyAssembly"
+     } 
  
-    serialization-bindings {
-      "java.lang.String" = java
-      "docs.serialization.Customer" = java
-      "com.google.protobuf.Message" = proto
-      "docs.serialization.MyOwnSerializable" = myown
-      "java.lang.Boolean" = myown
-    }
+    serialization-bindings { 
+      "System.Byte[]" = bytes 
+      "System.Object" = json 
+      "Acme.Inc.MyMessage, MyAssembly" = myown
+    } 
   }
 }
 ```
 You only need to specify the name of an interface or abstract base class of the messages. In case of ambiguity, i.e. the message implements several of the configured classes, the most specific configured class will be used, i.e. the one of which all other candidates are superclasses. If this condition cannot be met, because e.g. java.io.Serializable and MyOwnSerializable both apply and neither is a subtype of the other, a warning will be issued.
 
-Akka provides serializers for java.io.Serializable and protobuf com.google.protobuf.GeneratedMessage by default (the latter only if depending on the akka-remote module), so normally you don't need to add configuration for that; since com.google.protobuf.GeneratedMessage implements java.io.Serializable, protobuf messages will always by serialized using the protobuf protocol unless specifically overridden. In order to disable a default serializer, map its marker type to “none”:
+Akka.NET provides serializers for POCO's by default, so normally you don't need to add configuration for that.
 
-```hocon
-akka.actor.serialization-bindings {
-  "java.io.Serializable" = none
-}
-```
 Verification
 If you want to verify that your messages are serializable you can enable the following config option:
 ```hocon
@@ -71,67 +65,65 @@ akka {
 >**Warning**<br/>
 We only recommend using the config option turned on when you're running tests. It is completely pointless to have it turned on in other scenarios.
 
-###Programmatic
+### Programmatic
 If you want to programmatically serialize/deserialize using Akka Serialization, here's some examples:
 
 ```csharp
-import akka.actor.*;
-import akka.serialization.*;
-ActorSystem system = ActorSystem.create("example");
+using Akka.Actor;
+using Akka.Serialization;
+ActorSystem system = ActorSystem.Create("example");
  
 // Get the Serialization Extension
-Serialization serialization = SerializationExtension.get(system);
- 
+Serialization serialization = system.Serialization;
+
 // Have something to serialize
-String original = "woohoo";
+string original = "woohoo";
  
 // Find the Serializer for it
-Serializer serializer = serialization.findSerializerFor(original);
+Serializer serializer = serialization.FindSerializerFor(original);
  
 // Turn it into bytes
-byte[] bytes = serializer.toBinary(original);
+byte[] bytes = serializer.ToBinary(original);
  
 // Turn it back into an object,
 // the nulls are for the class manifest and for the classloader
-String back = (String) serializer.fromBinary(bytes);
+string back = (string) serializer.FromBinary(bytes);
  
 // Voilá!
-assertEquals(original, back);
+Assert.AreEqual(original, back);
 ```
-For more information, have a look at the ScalaDoc for akka.serialization._
 
-###Customization
+### Customization
 So, lets say that you want to create your own Serializer, you saw the docs.serialization.MyOwnSerializer in the config example above?
 
 ###Creating new Serializers
-First you need to create a class definition of your Serializer, which is done by extending akka.serialization.JSerializer, like this:
+First you need to create a class definition of your Serializer, which is done by extending Akka.Serialization.Serializer, like this:
 ```csharp
-import akka.actor.*;
-import akka.serialization.*;
-public class MyOwnSerializer extends JSerializer {
- 
-  // This is whether "fromBinary" requires a "clazz" or not
-  @Override public boolean includeManifest() {
+using Akka.Actor.*;
+using Akka.Serialization;
+public class MyOwnSerializer : Serializer 
+{
+  // This is whether "FromBinary" requires a "clazz" or not
+  public override bool IncludeManifest() {
     return false;
   }
  
   // Pick a unique identifier for your Serializer,
   // you've got a couple of billions to choose from,
   // 0 - 16 is reserved by Akka itself
-  @Override public int identifier() {
+  public override int Identifier() {
     return 1234567;
   }
  
-  // "toBinary" serializes the given object to an Array of Bytes
-  @Override public byte[] toBinary(Object obj) {
+  // "ToBinary" serializes the given object to an Array of Bytes
+  public override byte[] ToBinary(object obj) {
     // Put the code that serializes the object here
     // ... ...
   }
  
   // "fromBinary" deserializes the given array,
-  // using the type hint (if any, see "includeManifest" above)
-  @Override public Object fromBinaryJava(byte[] bytes,
-                                         Class<?> clazz) {
+  // using the type hint (if any, see "IncludeManifest" above)
+  public override object FromBinaryJava(byte[] bytes, Type type) {
     // Put your code that deserializes here
     // ... ...
   }
@@ -139,8 +131,8 @@ public class MyOwnSerializer extends JSerializer {
 ```
 Then you only need to fill in the blanks, bind it to a name in your Configuration and then list which classes that should be serialized using it.
 
-###Serializing ActorRefs
-All ActorRefs are serializable using JavaSerializer, but in case you are writing your own serializer, you might want to know how to serialize and deserialize them properly. In the general case, the local address to be used depends on the type of remote address which shall be the recipient of the serialized information. Use Serialization.serializedActorPath(actorRef) like this:
+### Serializing ActorRefs
+All ActorRefs are serializable using default serializer, but in case you are writing your own serializer, you might want to know how to serialize and deserialize them properly. In the general case, the local address to be used depends on the type of remote address which shall be the recipient of the serialized information. Use Serialization.serializedActorPath(actorRef) like this:
 ```
 import akka.actor.*;
 import akka.serialization.*;
