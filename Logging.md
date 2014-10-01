@@ -39,7 +39,7 @@ akka {
 
 ## Logging Unhandled messages
 
-It is possible to configure akka so that Unhandled Messages are logged as Debug log events for debug purposes. This can be achieved using the following configuration setting :
+It is possible to configure akka so that Unhandled Messages are logged as Debug log events for debug purposes. This can be achieved using the following configuration setting:
 
 ```hocon
 akka {
