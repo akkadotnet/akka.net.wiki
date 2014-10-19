@@ -26,7 +26,7 @@
 - [Working with actors](Working with actors)
 - [F# API](FSharp API)
 - [ReceiveActors](ReceiveActor)
-- [Typed Actors](Typedactors)
+- [Typed Actors](TypedActor)
 - [Finite State Machines](FSM)
 - [Fault Tolerance](Fault tolerance)
 - [Dispatchers](Dispatchers)
