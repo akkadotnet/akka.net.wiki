@@ -48,6 +48,7 @@
 - [EventBus](EventBus)
 - [EventStream](EventStream)
 - [Logging](Logging)
+  - [Using Serilog](Serilog)
 - [Scheduler](Scheduler)
 - [Circuit Breaker](CircuitBreaker)
 
