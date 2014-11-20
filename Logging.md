@@ -32,8 +32,9 @@ Note that you need to modify the config as explained below.
 To configure a custom logger inside your Akka.Config, you need to use a fully qualified .NET class name like this:
 
 ```hocon
+//use single " for web/app.config, "" for escaped C# string config
 akka {
-    loggers = [""NameSpace.ClassName,AssemblyName""]
+    loggers = ["NameSpace.ClassName,AssemblyName"]
 }
 ```
 
