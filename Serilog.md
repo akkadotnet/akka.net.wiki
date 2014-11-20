@@ -31,5 +31,5 @@ To log using Serilog syntax you need to use the `SerilogLogMessageFormatter`:
 ``` C#
 var log = Context.GetLogger(new SerilogLogMessageFormatter());
 ...
-log.Info("The value is {0}", counter);
+log.Info("The value is {Counter}", counter);
 ```
