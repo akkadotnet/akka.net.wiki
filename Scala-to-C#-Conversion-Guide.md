@@ -134,17 +134,17 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 | headOption                                         | FirstOrDefault                           |
 | last                                               | Last                                     |
 | lastOption                                         | LastOrDefault                            |
-| reduce                                             |                                          |
+| reduce                                             | `<none>`                                 |
 | reduceLeft()(func)                                 | Aggregate(func)                          | 
 | reduceRight                                        | Reverse().Aggregate(func)                |
-| fold                                               |                                          |
+| fold                                               | `<none>`                                 |
 | foldLeft(initval)(func)                            | Aggregate(initval, func)                 |
 | foldRight                                          | Reverse().Aggregate(initval, func)       |
 | foreach                                            | `<none>`                                 |
 | drop(count)                                        | Skip(count)                              |
-| dropRight(count)                                   | `<none>`                                 |
+| dropRight(count)                                   | Reverse().Skip(count).Reverse()          |
 | take(count)                                        | Take(count)                              |
-| takeRight(count)                                   | Reverse().Skip(count).Reverse()          |
+| takeRight(count)                                   | Reverse().Take(count).Reverse()          |
 | zip(seq2, func)                                    | Zip(seq2, func)                          |
 | zipWithIndex                                       | `<none>`                                 |
 
