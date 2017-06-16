@@ -1,5 +1,0 @@
-..test
-bar bar
-...
-
-# foo
