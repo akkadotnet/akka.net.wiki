@@ -124,8 +124,9 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 | scala                                              | C#                                       |
 |---                                                 |---                                       |
 | flatten                                            |                                          |
+| sorted                                             |                                          |
 | flatMap                                            | SelectMany                               |
-| map                                                | Select                                   |
+| map(func)                                          | Select(func)                             |
 | filter                                             | Where                                    |
 | forall                                             | All                                      |
 |                                                    | Any                                      |
@@ -134,16 +135,18 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 | last                                               | Last                                     |
 | lastOption                                         | LastOrDefault                            |
 | reduce                                             |                                          |
-| reduceLeft() {(cur: Int, item: Int) => cur + item} | Aggregate((cur, item) => cur + item)     | 
-| reduceRight                                        | `<none>`                                 |
+| reduceLeft()(func)                                 | Aggregate(func)                          | 
+| reduceRight                                        | Reverse().Aggregate(func)                |
 | fold                                               |                                          |
-| foldLeft(0) {(cur: Int, item: Int) => cur + item}  | Aggregate(0, (cur, item) => cur + item)  |
-| foldRight                                          | `<none>`                                 |
+| foldLeft(initval)(func)                            | Aggregate(initval, func)                 |
+| foldRight                                          | Reverse().Aggregate(initval, func)       |
 | foreach                                            | `<none>`                                 |
-| drop                                               | Skip                                     |
-| take                                               | Take                                     |
-| zip                                                |                                          |
-| zipWithIndex                                       |                                          |
+| drop(count)                                        | Skip(count)                              |
+| dropRight(count)                                   | `<none>`                                 |
+| take(count)                                        | Take(count)                              |
+| takeRight(count)                                   | Reverse().Skip(count).Reverse()          |
+| zip(seq2, func)                                    | Zip(seq2, func)                          |
+| zipWithIndex                                       | `<none>`                                 |
 
 ## Currying
 from
