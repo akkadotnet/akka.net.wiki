@@ -123,6 +123,7 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 ## LINQ (collection's methods)
 | scala                                              | C#                                       |
 |---                                                 |---                                       |
+| flatten                                            |                                          |
 | flatMap                                            | SelectMany                               |
 | map                                                | Select                                   |
 | filter                                             | Where                                    |
@@ -141,6 +142,8 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 | foreach                                            | `<none>`                                 |
 | drop                                               | Skip                                     |
 | take                                               | Take                                     |
+| zip                                                |                                          |
+| zipWithIndex                                       |                                          |
 
 ## Currying
 from
