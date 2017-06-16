@@ -1,4 +1,3 @@
-# Scala to C# Conversion Guide
 * Be .NET idiomatic, e.g. do not port `Duration` instead of `TimeSpan` and `Future` instead of `Task<T>`
 * Stay as close as possible to the original JVM implementation,
 * Do not add features that don't exist in JVM Akka into the core Akka.NET
