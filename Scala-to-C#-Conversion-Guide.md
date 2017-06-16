@@ -121,26 +121,26 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 ```
 
 ## LINQ (collection's methods)
-| scala                     | C#                                       |   |
-|---                        |---                                       |---|
-| flatMap                   | SelectMany                               |   |
-| map                       | Select                                   |   |
-| filter                    | Where                                    |   |
-| forall                    | All                                      |   |
-|                           | Any                                      |   |
-| head                      | First                                    |   |
-| headOption                | FirstOrDefault                           |   |
-| last                      | Last                                     |   |
-| lastOption                | LastOrDefault                            |   |
-| reduce                    |                                          |   |
-| reduceRight               |                                          |   |
-| reduceLeft                |                                          |   |
-| fold                      |                                          |   |
-| foldRight                 |                                          |   |
-| foldLeft                  | Aggregate                                |   |
-| foreach                   | `<none>`                                 |   |
-| drop                      | Skip                                     |   |
-| take                      | Take                                     |   |
+| scala                                              | C#                                       |
+|---                                                 |---                                       |
+| flatMap                                            | SelectMany                               |
+| map                                                | Select                                   |
+| filter                                             | Where                                    |
+| forall                                             | All                                      |
+|                                                    | Any                                      |
+| head                                               | First                                    |
+| headOption                                         | FirstOrDefault                           |
+| last                                               | Last                                     |
+| lastOption                                         | LastOrDefault                            |
+| reduce                                             |                                          |
+| reduceLeft() {(cur: Int, item: Int) => cur + item} | Aggregate((cur, item) => cur + item)     | 
+| reduceRight                                        | `<none>`                                 |
+| fold                                               |                                          |
+| foldLeft(0) {(cur: Int, item: Int) => cur + item}  | Aggregate(0, (cur, item) => cur + item)  |
+| foldRight                                          | `<none>`                                 |
+| foreach                                            | `<none>`                                 |
+| drop                                               | Skip                                     |
+| take                                               | Take                                     |
 
 ## Currying
 from
