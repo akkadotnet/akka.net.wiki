@@ -314,6 +314,28 @@ public string TestPattern(object x)
 }
 ```
 
+### patterns on Option
+from
+```scala
+def matchingRole(member: Member, role: String): Boolean = role match {
+    case None    ⇒ true
+    case Some(r) ⇒ member.hasRole(r)
+}
+```
+to
+```
+public bool MatchingRole(Member member, string role)
+{
+    switch (member)
+    {
+        case Member m:
+	    return m.HasRole(role);
+        default:
+	    return true;	
+    }
+}
+```
+
 ### extractors
 ```scala
 trait User {
