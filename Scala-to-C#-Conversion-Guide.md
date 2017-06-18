@@ -122,6 +122,34 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 }
 ```
 
+## Class constructors
+from
+```scala
+class Person(name: String, var surname: string, val age: Int, private val position: String)
+{
+}
+```
+to
+```C#
+public class Person
+{
+    private readonly string _name;
+    private readonly string _position;
+    
+    public Person(string name, string surname, int age, string position)
+    {
+        _name = name;
+        Surname = surname;
+        Age = age;
+        _position = position;
+    }
+    
+    public string Surname { get; set; }
+    public int Age { get; }
+}
+```
+
+
 ## LINQ (collection's methods)
 | scala                                              | C#                                       |
 |---                                                 |---                                       |
