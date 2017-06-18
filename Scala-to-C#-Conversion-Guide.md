@@ -383,8 +383,11 @@ if (cost <= 0) throw ArgumentException("cost must be > 0", nameof(cost));
 ## Not covered topics
 - Traits
 - Partial functions
-- Local functions
+- Local functions/Nested Methods
 - Tail call recursion
+- For Comprehensions
+- Default Parameter Values
+- Implicit parameters
 
 # Tests
 * Prefer to use `FluentAssertions` in tests, instead of `Xunit assertions` and `AkkaSpecExtensions`
