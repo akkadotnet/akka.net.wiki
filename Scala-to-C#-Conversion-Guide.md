@@ -8,6 +8,7 @@ from
 final case class HandingOverData(singleton: ActorRef, name: String)
 ```
 All parameters of the case class should become a public property
+
 simple implementation
 ```csharp
 public sealed class HandingOverData
@@ -353,25 +354,6 @@ switch (user)
         break;
 }
 ```
-## Class constructors
-```scala
-case class AllForOneStrategy(maxNrOfRetries: Int, withinTimeRange: Duration)
-```
-C# equivalent. All constructor parameters should be transformed to public properties
-```C#
-public class AllForOneStrategy
-{
-    public AllForOneStrategy(int maxNumberOfRetries, TimeSpan withinTimeRange)
-    {
-        MaxNumberOfRetries = maxNumberOfRetries;
-        WithinTimeRange = withinTimeRange;   
-    }
-    
-    public int MaxNumberOfRetries { get; }
-    public TimeSpan WithinTimeRange { get; }
-}
-```
-
 ## Require
 ```scala
 require(cost > 0, "cost must be > 0")
