@@ -123,26 +123,28 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 ## LINQ (collection's methods)
 | scala                                              | C#                                       |
 |---                                                 |---                                       |
-| flatten                                            |                                          |
-| sorted                                             |                                          |
-| flatMap                                            | SelectMany                               |
-| map(func)                                          | Select(func)                             |
-| filter                                             | Where                                    |
-| forall                                             | All                                      |
-|                                                    | Any                                      |
-| head                                               | First                                    |
-| headOption                                         | FirstOrDefault                           |
-| last                                               | Last                                     |
-| lastOption                                         | LastOrDefault                            |
-| reduce                                             | `<none>`                                 |
-| reduceLeft()(func)                                 | Aggregate(func)                          | 
-| reduceRight                                        | Reverse().Aggregate(func)                |
-| fold                                               | `<none>`                                 |
-| foldLeft(initval)(func)                            | Aggregate(initval, func)                 |
-| foldRight                                          | Reverse().Aggregate(initval, func)       |
-| foreach                                            | `<none>`                                 |
+| collectFirst(func)                                 | FirstOrDefault(func)                     |
 | drop(count)                                        | Skip(count)                              |
 | dropRight(count)                                   | Reverse().Skip(count).Reverse()          |
+| exists(func)                                       | Any(func)                                |
+| filter(func)                                       | Where(func)                              |
+| filterNot(func)                                    | `<none>`                                 |
+| flatMap                                            | SelectMany                               |
+| flatten                                            |                                          |
+| fold(initval)(func)                                | `<none>`                                 |
+| foldLeft(initval)(func)                            | Aggregate(initval, func)                 |
+| foldRight(initval)(func)                           | Reverse().Aggregate(initval, func)       |
+| forall(func)                                       | All(func)                                |
+| foreach(func)                                      | `<none>`                                 |
+| head                                               | First()                                  |
+| headOption                                         | FirstOrDefault()                         |
+| last                                               | Last()                                   |
+| lastOption                                         | LastOrDefault()                          |
+| map(func)                                          | Select(func)                             |
+| reduce(func)                                       | `<none>`                                 |
+| reduceLeft(func)                                   | Aggregate(func)                          |
+| reduceRight(func)                                  | Reverse().Aggregate(func)                |
+| sorted                                             |                                          |
 | take(count)                                        | Take(count)                              |
 | takeRight(count)                                   | Reverse().Take(count).Reverse()          |
 | zip(seq2, func)                                    | Zip(seq2, func)                          |
