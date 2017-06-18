@@ -129,8 +129,8 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 | exists(func)                                       | Any(func)                                |
 | filter(func)                                       | Where(func)                              |
 | filterNot(func)                                    | `<none>`                                 |
-| flatMap                                            | SelectMany                               |
-| flatten                                            |                                          |
+| flatMap(func)                                      | SelectMany(func)                         |
+| flatten                                            | SelectMany(i => i)                       |
 | fold(initval)(func)                                | `<none>`                                 |
 | foldLeft(initval)(func)                            | Aggregate(initval, func)                 |
 | foldRight(initval)(func)                           | Reverse().Aggregate(initval, func)       |
