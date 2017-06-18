@@ -141,10 +141,12 @@ public sealed class RecoveryCompleted : IEquatable<RecoveryCompleted>
 | last                                               | Last()                                   |
 | lastOption                                         | LastOrDefault()                          |
 | map(func)                                          | Select(func)                             |
+| mkString(separator)                                | string.Join(separator, array)            |
 | reduce(func)                                       | `<none>`                                 |
 | reduceLeft(func)                                   | Aggregate(func)                          |
 | reduceRight(func)                                  | Reverse().Aggregate(func)                |
-| sorted                                             |                                          |
+| sorted(implicit ordering)                          | OrderBy(i -> i, comparer)                |
+| tail                                               | Skip(1)                                  |
 | take(count)                                        | Take(count)                              |
 | takeRight(count)                                   | Reverse().Take(count).Reverse()          |
 | zip(seq2, func)                                    | Zip(seq2, func)                          |
@@ -340,7 +342,6 @@ public static class UserExtensions
     }
 }
 
-
 // using
 IUser user = new PremiumUser("Alex");
 
@@ -351,14 +352,6 @@ switch (user)
         break;
 }
 ```
-
-
-## Traits
-There is no equivalent in C# to replace a trait. Good luck.
-
-## Partial functions
-There is no equivalent in C# to replace a partial function. Good luck.
-
 ## Class constructors
 ```scala
 case class AllForOneStrategy(maxNrOfRetries: Int, withinTimeRange: Duration)
@@ -386,6 +379,12 @@ use `ArgumentException`
 ```C#
 if (cost <= 0) throw ArgumentException("cost must be > 0", nameof(cost));
 ```
+
+## Not covered topics
+- Traits
+- Partial functions
+- Local functions
+- Tail call recursion
 
 # Tests
 * Prefer to use `FluentAssertions` in tests, instead of `Xunit assertions` and `AkkaSpecExtensions`
