@@ -7,6 +7,7 @@ from
 ```scala
 final case class HandingOverData(singleton: ActorRef, name: String)
 ```
+All parameters of the case class should become a public property
 simple implementation
 ```csharp
 public sealed class HandingOverData
